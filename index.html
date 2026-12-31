@@ -493,13 +493,10 @@ table.stats-table{width:100%;min-width:600px;border-collapse:collapse;font-size:
 .contact-sign{margin-top:22px;display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.28em;color:rgba(255,255,255,.72)}
 .contact-sign i{display:inline-block;width:6px;height:6px;border-radius:50%}
 .contact-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:38px;max-width:900px}
-.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;font-weight:700;color:#fff;transition:background .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;font-weight:700;color:#fff;max-width:100%;word-break:keep-all;transition:background .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
 a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
 .chip svg{width:17px;height:17px;opacity:.9;flex-shrink:0}
-.chip em{font-style:normal;font-weight:700;color:rgba(255,255,255,.72);font-size:12.5px}
-.chip.is-empty{background:rgba(255,255,255,.07);border-style:dashed;border-color:rgba(255,255,255,.3);cursor:default}
-.chip.is-empty b{font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.9)}
-.contact-note{margin-top:18px;font-size:12px;color:rgba(255,255,255,.6);font-weight:600}
+.chip em{font-style:normal;font-weight:700;color:rgba(255,255,255,.72);font-size:12.5px;white-space:nowrap}
 @media (max-width:620px){.contact-chips{gap:8px}.chip{padding:10px 14px;font-size:13px}}
 
 /* ---------- footer ---------- */
@@ -844,7 +841,6 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
           PAIRPLAY, WARAYA
         </span>
         <div class="contact-chips" id="contactChips"></div>
-        <p class="contact-note" id="contactNote"></p>
       </div>
     </div>
   </div>
@@ -904,12 +900,10 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
    1) 설정 — 여기만 고치면 됩니다
    ========================================================= */
 const CONFIG = {
-  /* 문의하기 연락처 — 비워 두면 "준비 중" 배지가 표시됩니다. 값이 있으면 클릭 가능한 버튼이 됩니다. */
-  email:     "",   // 예: "hello@waraya.co.kr"
-  phone:     "",   // 예: "02-0000-0000"
-  address:   "",   // 예: "서울특별시 성동구 ..."
-  website:   "",   // 예: "https://www.waraya.co.kr"
-  instagram: "",   // 예: "https://www.instagram.com/waraya"
+  /* 문의하기 연락처 — 아래 3개 값이 문의하기 영역의 칩(이메일·연락처·주소)으로 표시됩니다. */
+  email:     "waraya@waraya.co.kr",
+  phone:     "02-469-1130",
+  address:   "서울 성동구 왕십리로 10길 6, 서울숲비즈포레 417호",
 
   /* 조직도에 직원 실명 표시 여부 — 공개 배포 전에 꼭 확인하세요. false면 이름이 흐려집니다. */
   showStaffNames: true
@@ -1434,35 +1428,22 @@ function flipCardHTML(d) {
    9) 문의하기 — CONFIG 기반 칩
    ========================================================= */
 (function contact() {
-  const wrap = $("#contactChips"), note = $("#contactNote");
+  const wrap = $("#contactChips");
   const items = [
-    { key: "email",     label: "이메일",     icon: "mail",  href: v => "mailto:" + v },
-    { key: "phone",     label: "전화",       icon: "phone", href: v => "tel:" + v.replace(/[^\d+]/g, "") },
-    { key: "address",   label: "주소",       icon: "pin",   href: v => "https://map.naver.com/p/search/" + encodeURIComponent(v), external: true },
-    { key: "website",   label: "웹사이트",   icon: "web",   href: v => v, external: true },
-    { key: "instagram", label: "인스타그램", icon: "insta", href: v => v, external: true }
+    { key: "email",   label: "이메일", icon: "mail",  href: v => "mailto:" + v },
+    { key: "phone",   label: "연락처", icon: "phone", href: v => "tel:" + v.replace(/[^\d+]/g, "") },
+    { key: "address", label: "주소",   icon: "pin",   href: v => "https://map.naver.com/p/search/" + encodeURIComponent(v), external: true }
   ];
-  let emptyCount = 0;
   items.forEach(it => {
     const v = (CONFIG[it.key] || "").trim();
-    if (v) {
-      const a = document.createElement("a");
-      a.className = "chip";
-      a.href = it.href(v);
-      if (it.external || it.key !== "email" && it.key !== "phone") { a.target = "_blank"; a.rel = "noopener"; }
-      a.innerHTML = `${ICONS[it.icon]}<em>${it.label}</em>${v}`;
-      wrap.appendChild(a);
-    } else {
-      emptyCount++;
-      const s = document.createElement("span");
-      s.className = "chip is-empty";
-      s.innerHTML = `${ICONS[it.icon]}<em>${it.label}</em><b>준비 중</b>`;
-      wrap.appendChild(s);
-    }
+    if (!v) return;
+    const a = document.createElement("a");
+    a.className = "chip";
+    a.href = it.href(v);
+    if (it.external) { a.target = "_blank"; a.rel = "noopener"; }
+    a.innerHTML = `${ICONS[it.icon]}<em>${it.label}</em>${v}`;
+    wrap.appendChild(a);
   });
-  note.textContent = emptyCount === items.length
-    ? "연락처 정보는 준비 중입니다."
-    : (emptyCount ? "점선으로 표시된 항목은 준비 중입니다." : "");
 })();
 
 observeReveals();
