@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(주)와라야 WARAYA — PairPlay | MICE 전문 에이전시</title>
+<meta name="description" content="와라야는 PairPlay 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시입니다. 제약·의료 심포지엄, 기업 미팅 & POA, 학회·학술대회, 공공·소비자 프로그램, 웨비나 & 하이브리드.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="(주)와라야 WARAYA — PairPlay | MICE 전문 에이전시">
+<meta property="og:description" content="사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시. 4년간 219건의 운영행사, 누적 참석자 13,029명, 최대 1,663명 / 64개국.">
+<meta property="og:image" content="https://waraya-mice.github.io/waraya/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+/* =========================================================
+   WARAYA — 회사소개 정적 사이트 (단일 파일)
+   브랜드 색은 PDF 2페이지 헤더 로고에서 픽셀 샘플링한 값입니다.
+   ========================================================= */
+:root{
+  /* Logo hex (sampled) */
+  --pink:#E01490;   --orange:#FC6800;  --blue:#0072C8;  --purple:#88309C;  --yellow:#FADE12;  --gray:#909090;
+  --pink-ink:#C00F7B; --orange-ink:#D95300; --blue-ink:#005FA6; --purple-ink:#7A2A8C; --yellow-ink:#8A7200;
+  /* PDF 표지 5색 라인 (파스텔) — 2~3px 시그니처 라인 전용 */
+  --pink-soft:#FCE0EC; --orange-soft:#FCC488; --blue-soft:#A4C4E4; --purple-soft:#AC90BC; --yellow-soft:#FCECA8; --gray-soft:#E4E4E7;
+  /* Tints — 레거시 변수 호환용 뉴트럴 */
+  --pink-tint:#F4F4F5; --orange-tint:#F4F4F5; --blue-tint:#F4F4F5; --purple-tint:#F4F4F5; --yellow-tint:#F4F4F5;
+  /* Neutral palette — 90%: 화이트 · 뉴트럴 쿨그레이 · 딥 차콜 */
+  --ink:#18181B; --ink-2:#52525B; --muted:#71717A; --line:#E4E4E7; --line-soft:#EFEFF2; --card:#FFFFFF;
+  --bg:#FFFFFF; --bg-alt:#F8F9FB; --tint:#F4F4F5;
+  --header-h:70px; --radius:22px;
+  --shadow-sm:0 1px 2px rgba(24,24,27,.04), 0 10px 24px -18px rgba(24,24,27,.12);
+  --shadow-md:0 2px 6px rgba(24,24,27,.05), 0 24px 48px -28px rgba(24,24,27,.22);
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+section[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
+.wrap{width:min(1200px,calc(100% - 48px));margin:0 auto;position:relative}
+@media (max-width:640px){.wrap{width:calc(100% - 36px)}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+
+/* ---------- reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 70ms)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ---------- 5-color stripe ---------- */
+.stripe{display:flex;height:3px;width:100%;overflow:hidden}
+.stripe i{flex:1;transform-origin:left center;animation:stripeIn 1s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
+.stripe.rev i{transform-origin:right center}
+@keyframes stripeIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- header ---------- */
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--pink),var(--orange) 25%,var(--blue) 50%,var(--purple) 75%,var(--yellow));border-radius:0 2px 2px 0;transition:width .1s linear;z-index:2}
+.site-header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:80;background:rgba(255,255,255,.80);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid var(--line-soft);transition:box-shadow .35s var(--ease),background .35s var(--ease)}
+.site-header.scrolled{background:rgba(255,255,255,.94);box-shadow:0 12px 30px -24px rgba(24,24,27,.22)}
+.hdr{height:100%;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand img{height:30px;width:auto}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto;flex-shrink:0}
+.nav-link{position:relative;padding:8px 13px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em;transition:color .3s var(--ease),background .3s var(--ease)}
+.nav-link::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .4s var(--ease)}
+.nav-link:hover{color:var(--ink)}
+.nav-link.active{color:var(--ink)}
+.nav-link.active::after{transform:scaleX(1)}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;white-space:nowrap;flex-shrink:0;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.hdr-cta:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(24,24,27,.40)}
+.hdr-cta.active{box-shadow:0 0 0 3px #fff,0 0 0 5px #D4D4D8}
+.burger{display:none;width:44px;height:44px;margin-left:auto;border-radius:14px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid var(--line);background:#fff}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.m-nav{display:none;position:fixed;left:0;right:0;top:var(--header-h);z-index:79;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:10px 20px 18px;box-shadow:0 24px 40px -28px rgba(24,24,27,.25);transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.m-nav.open{opacity:1;transform:none;pointer-events:auto}
+.m-nav a{display:flex;align-items:center;gap:10px;padding:13px 8px;font-size:16px;font-weight:600;color:var(--ink-2);border-bottom:1px solid rgba(29,24,35,.05)}
+.m-nav a i{width:5px;height:5px;border-radius:50%;background:#A1A1AA;flex-shrink:0}
+@media (max-width:1080px){
+  .nav,.hdr-cta{display:none}
+  .burger{display:flex}
+  .m-nav{display:block}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-top:var(--header-h);overflow:hidden;background:var(--bg)}
+.hero-inner{position:relative;overflow:hidden}
+.hero-mesh{position:absolute;inset:-15% -10% auto -10%;height:125%;pointer-events:none;background:
+  radial-gradient(48% 44% at 10% 14%,rgba(24,24,27,.05),transparent 70%),
+  radial-gradient(44% 40% at 90% 10%,rgba(24,24,27,.03),transparent 70%),
+  radial-gradient(46% 42% at 84% 64%,rgba(24,24,27,.03),transparent 70%),
+  radial-gradient(46% 42% at 4% 76%,rgba(24,24,27,.035),transparent 70%),
+  radial-gradient(50% 40% at 50% 104%,rgba(24,24,27,.045),transparent 72%);
+  filter:blur(14px)}
+.hero-watermark{position:absolute;left:50%;top:46%;width:min(1150px,104vw);transform:translate(-50%,-50%);opacity:.03;pointer-events:none;animation:waterFloat 11s ease-in-out infinite alternate}
+@keyframes waterFloat{from{transform:translate(-50%,-50%) translateY(-10px)}to{transform:translate(-50%,-50%) translateY(12px)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:44px;align-items:center;padding:72px 0 84px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-2)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:6px;height:6px;border-radius:50%;display:block}
+.hero h1{margin:24px 0 20px;font-size:clamp(34px,4.5vw,62px);line-height:1.16;letter-spacing:-.04em;font-weight:800}
+.hero h1 .grad{position:relative;display:inline-block;color:var(--ink)}
+.hero h1 .grad::after{content:"";position:absolute;left:3px;bottom:-7px;width:58px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--pink),var(--orange) 28%,var(--blue) 52%,var(--purple) 76%,var(--yellow))}
+.hero-lead{max-width:540px;color:var(--ink-2);font-size:clamp(15px,1.25vw,17.5px);line-height:1.78}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 30px -16px rgba(24,24,27,.45)}
+.btn-ghost{background:rgba(255,255,255,.8);border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);background:#fff}
+.btn svg{width:16px;height:16px}
+.hero-kpis{display:grid;grid-template-columns:repeat(4,auto);gap:12px 28px;margin-top:44px;justify-content:start}
+.hero-kpi b{display:block;font-size:clamp(20px,1.9vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--ink);transition:color .3s var(--ease)}
+.hero-kpi span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:600}
+.hero-kpi span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--kc);flex-shrink:0}
+.hero-kpi:nth-child(1){--kc:var(--pink)}
+.hero-kpi:nth-child(2){--kc:var(--blue)}
+.hero-kpi:nth-child(3){--kc:var(--purple)}
+.hero-kpi:nth-child(4){--kc:var(--orange)}
+.hero-kpi:hover b{color:var(--kc)}
+
+/* hero visual — floating photo cards */
+.hero-visual{position:relative;height:500px}
+.hero-blob{position:absolute;inset:8% 4% 6% 8%;border-radius:46% 54% 52% 48%/48% 42% 58% 52%;background:radial-gradient(closest-side,#E9E9ED,#F2F2F5 60%,rgba(248,249,251,0));filter:blur(36px);opacity:.9}
+.shot{position:absolute;background:#fff;padding:9px 9px 12px;border-radius:20px;border:1px solid var(--line-soft);box-shadow:var(--shadow-md);will-change:transform}
+.shot img{border-radius:13px;width:100%;height:100%;object-fit:cover}
+.shot figcaption{display:flex;align-items:center;gap:6px;padding:9px 4px 0;font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.01em}
+.shot figcaption i{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.shot-a{left:0;top:5%;width:64%;transform:rotate(-3.5deg);z-index:2;animation:floatA 7.5s ease-in-out infinite alternate}
+.shot-a img{aspect-ratio:16/10}
+.shot-b{right:0;top:0;width:42%;transform:rotate(4deg);z-index:3;animation:floatB 8.5s ease-in-out infinite alternate}
+.shot-b img{aspect-ratio:4/3.1}
+.shot-c{right:6%;bottom:0;width:52%;transform:rotate(-2deg);z-index:4;animation:floatA 9s ease-in-out infinite alternate-reverse}
+.shot-c img{aspect-ratio:4/3}
+@keyframes floatA{from{translate:0 -8px}to{translate:0 10px}}
+@keyframes floatB{from{translate:0 8px}to{translate:0 -10px}}
+.hero-scroll{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:inline-flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.24em;color:var(--muted);z-index:5;transition:color .25s var(--ease)}
+.hero-scroll:hover{color:var(--ink)}
+.hero-scroll svg{width:18px;height:18px;animation:bounce 1.9s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:36px;padding:44px 0 76px}
+  .hero-visual{height:auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;align-items:end}
+  .hero-blob{display:none}
+  .shot{position:relative;inset:auto;width:auto!important;transform:none;animation:none;padding:6px 6px 8px;border-radius:16px}
+  .shot img{aspect-ratio:4/3!important;border-radius:10px}
+  .shot figcaption{font-size:10.5px;padding-top:7px}
+  .hero-kpis{grid-template-columns:repeat(2,auto);margin-top:30px}
+  .hero-scroll{display:none}
+  .hero-grid{padding-bottom:70px}
+}
+
+/* ---------- section shell ---------- */
+.sec{position:relative;padding:clamp(76px,8.5vw,120px) 0}
+.sec-tint{display:none}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--acc-ink)}
+.sec-title{margin:16px 0 14px;font-size:clamp(28px,3.3vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.22}
+.sec-lead{max-width:640px;color:var(--ink-2);font-size:clamp(15px,1.2vw,17.5px);line-height:1.75}
+.sec-head{margin-bottom:46px}
+
+/* ---------- about ---------- */
+#about{--acc:var(--pink);--acc-ink:var(--pink-ink);background:var(--bg)}
+.about-top{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+.about-quote{font-size:clamp(19px,1.75vw,24px);font-weight:700;line-height:1.6;letter-spacing:-.03em}
+.about-quote em{font-style:normal;background:linear-gradient(transparent 64%,#E9E9EE 64%)}
+.about-text{margin-top:18px;color:var(--ink-2);line-height:1.8;font-size:15.5px}
+.about-facts{display:grid;gap:12px}
+.fact{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.fact:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.fact-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;background:var(--tint);color:var(--ink)}
+.fact-ic svg{width:20px;height:20px}
+.fact:nth-child(2) .fact-ic{background:var(--tint);color:var(--ink)}
+.fact dt{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.fact dd{margin-top:3px;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.fact dd small{font-weight:600;color:var(--ink-2);font-size:14px}
+
+/* business */
+.sub-head{display:flex;align-items:baseline;gap:12px;margin:64px 0 18px}
+.sub-head h3{font-size:clamp(19px,1.7vw,24px);font-weight:800;letter-spacing:-.03em}
+.sub-head span{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.biz{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px 26px;box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease);--c:var(--pink);--cs:var(--pink-tint);--ci:var(--pink-ink)}
+.biz:nth-child(2){--c:var(--orange);--cs:var(--orange-tint);--ci:var(--orange-ink)}
+.biz:nth-child(3){--c:var(--blue);--cs:var(--blue-tint);--ci:var(--blue-ink)}
+.biz::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c)}
+.biz::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-90px;top:-90px;background:#F4F4F5;opacity:.0;transition:opacity .4s var(--ease);z-index:0}
+.biz:hover{transform:translateY(-6px);box-shadow:0 10px 20px rgba(24,24,27,.05),0 30px 54px -28px rgba(24,24,27,.22)}
+.biz:hover::after{opacity:.9}
+.biz-ic{position:relative;z-index:1;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--tint);color:var(--ink)}
+.biz-ic svg{width:24px;height:24px}
+.biz h4{position:relative;z-index:1;margin-top:20px;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.biz h4 span{display:block;font-size:11.5px;letter-spacing:.16em;color:var(--muted);font-weight:800;margin-bottom:4px}
+.biz ul{position:relative;z-index:1;margin-top:12px;display:grid;gap:8px}
+.biz li{position:relative;padding-left:16px;font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.biz li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:#A1A1AA}
+
+/* manpower / org */
+.org{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:30px 28px 28px;position:relative;overflow:hidden}
+.org::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--pink),var(--orange) 25%,var(--blue) 50%,var(--purple) 75%,var(--yellow))}
+.org-note{font-size:12.5px;color:var(--muted);margin-top:4px}
+.org-ceo{display:flex;align-items:center;justify-content:center;margin:20px 0 26px}
+.ceo-card{display:flex;align-items:center;gap:12px;padding:12px 22px 12px 14px;border-radius:999px;background:var(--tint);border:1px solid var(--line)}
+.ceo-card b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.06em;font-weight:800}
+.ceo-card span{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.ceo-card small{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;display:block;line-height:1.2}
+.org-teams{display:grid;grid-template-columns:1fr 1.9fr;gap:18px;position:relative}
+.org-teams::before{content:"";position:absolute;left:50%;top:-14px;height:14px;width:1px;background:var(--line)}
+.team{border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;background:var(--bg-alt)}
+.team.team-design{background:linear-gradient(180deg,#F1F1F4,#FFFFFF 70%)}
+.team.team-marketing{background:linear-gradient(180deg,#F1F1F4,#FFFFFF 70%)}
+.team-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.02em;padding-bottom:12px;border-bottom:1px dashed var(--line);margin-bottom:12px}
+.team-h i{width:9px;height:9px;border-radius:50%}
+.team-design .team-h i{background:var(--pink)}
+.team-marketing .team-h i{background:var(--blue)}
+.team-h small{margin-left:auto;font-weight:700;font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.member{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.member b{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.member span{font-size:11.5px;color:var(--muted);font-weight:600}
+.member.lead{border-color:#D4D4D8;background:#FAFAFB}
+.org.hide-names .member b{filter:blur(7px);user-select:none}
+@media (max-width:860px){
+  .about-top{grid-template-columns:1fr;gap:26px}
+  .biz-grid{grid-template-columns:1fr}
+  .org-teams{grid-template-columns:1fr}
+  .members{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
+}
+
+/* ---------- partners ---------- */
+#partners{--acc:var(--orange);--acc-ink:var(--orange-ink);background:var(--bg-alt)}
+.partner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.partner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 18px 20px;background:#fff;border:1px solid var(--line);border-radius:18px;min-height:150px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);overflow:hidden}
+.partner::after{content:"";position:absolute;left:50%;bottom:0;width:40px;height:2px;border-radius:2px 2px 0 0;background:var(--c);transform:translateX(-50%) scaleX(.5);opacity:0;transition:transform .35s var(--ease),opacity .35s var(--ease)}
+.partner:hover{transform:translateY(-5px);box-shadow:0 22px 40px -26px rgba(24,24,27,.20);border-color:#D4D4D8}
+.partner:hover::after{transform:translateX(-50%) scaleX(1);opacity:1}
+.partner-logo{height:62px;display:flex;align-items:center;justify-content:center;width:100%}
+.partner-logo img{max-height:62px;max-width:100%;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:.72;transition:filter .35s var(--ease),opacity .35s var(--ease),transform .35s var(--ease)}
+.partner:hover .partner-logo img{filter:none;opacity:1;transform:scale(1.03)}
+.partner-name{font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;text-align:center}
+@media (max-width:960px){.partner-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.partner-grid{grid-template-columns:repeat(2,1fr);gap:10px}.partner{padding:20px 12px 16px;min-height:124px}.partner-logo{height:48px}.partner-logo img{max-height:48px}}
+
+/* ---------- stats ---------- */
+#stats{--acc:var(--blue);--acc-ink:var(--blue-ink);background:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.kpi{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px 22px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.kpi::before{display:none}
+.kpi::after{display:none}
+.kpi:hover{transform:translateY(-5px);box-shadow:0 24px 40px -28px rgba(24,24,27,.20)}
+.kpi-num{position:relative;z-index:1;display:flex;align-items:baseline;gap:3px;font-size:clamp(30px,3vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi-num small{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--ink-2)}
+.kpi-label{position:relative;z-index:1;margin-top:10px;display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.kpi-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ci);flex-shrink:0}
+.kpi-note{position:relative;z-index:1;font-size:11.5px;color:var(--muted);font-weight:600}
+@media (max-width:1080px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:680px){.kpis{grid-template-columns:repeat(2,1fr);gap:10px}.kpi{padding:18px 16px 16px}}
+
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px;box-shadow:var(--shadow-sm)}
+.chart-title{display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.chart-title span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.chart-sub{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+/* bars */
+.bars-area{position:relative;height:250px;margin-top:22px;padding-left:30px}
+.bars-grid{position:absolute;left:30px;right:0;top:0;height:100%;background:linear-gradient(to top,rgba(29,24,35,.10) 1px,transparent 1px) 0 0/100% 25%;border-top:1px solid rgba(29,24,35,.10);pointer-events:none}
+.bars-y{position:absolute;left:0;top:0;height:100%;width:24px;font-size:10.5px;color:var(--muted);pointer-events:none}
+.bars-y span{position:absolute;left:0;line-height:1;transform:translateY(-50%)}
+.bars{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:100%}
+.bar-col{display:flex;flex-direction:column;height:100%}
+.bar-track{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center}
+.bar-fill{display:block;width:min(60%,66px);height:var(--h);border-radius:12px 12px 5px 5px;background:linear-gradient(180deg,var(--c) 0%,color-mix(in srgb,var(--c) 55%,#fff) 100%);transform:scaleY(0);transform-origin:center bottom;transition:transform 1.05s var(--ease);transition-delay:calc(var(--i) * 130ms + 150ms);box-shadow:0 10px 18px -12px color-mix(in srgb,var(--c) 70%,transparent)}
+.in .bar-fill{transform:scaleY(1)}
+.bar-val{position:absolute;left:50%;bottom:calc(var(--h) + 8px);transform:translateX(-50%);font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);opacity:0;transition:opacity .5s var(--ease) calc(var(--i) * 130ms + .55s);white-space:nowrap}
+.in .bar-val{opacity:1}
+.bar-year{margin-top:9px;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.bar-col:nth-child(1){--c:#64748B}
+.bar-col:nth-child(2){--c:#64748B}
+.bar-col:nth-child(3){--c:var(--blue)}
+.bar-col:nth-child(4){--c:#64748B}
+/* donut */
+.donut-wrap{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:18px}
+.donut-box{position:relative;width:200px;height:200px;flex-shrink:0}
+.donut-box svg{width:100%;height:100%;display:block;overflow:visible}
+.donut-seg{transition:stroke-dasharray 1.15s var(--ease),stroke-width .25s var(--ease),opacity .25s var(--ease);cursor:pointer}
+.donut-box.dim .donut-seg{opacity:.28}
+.donut-box.dim .donut-seg.hot{opacity:1;stroke-width:30}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.donut-center strong{font-size:31px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.donut-center span{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;max-width:110px;line-height:1.35}
+.legend{display:grid;gap:6px}
+.legend li{display:grid;grid-template-columns:12px 1fr auto auto;align-items:center;gap:8px;padding:7px 10px;border-radius:11px;font-size:13px;transition:background .25s var(--ease)}
+.legend li:hover,.legend li.hot{background:color-mix(in srgb,var(--c) 8%,#fff)}
+.legend i{width:11px;height:11px;border-radius:4px;background:var(--c)}
+.legend b{font-weight:700;color:var(--ink)}
+.legend em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.legend span{font-size:11.5px;color:var(--muted);font-weight:700;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:1080px){
+  .charts{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .donut-wrap{grid-template-columns:1fr;justify-items:center}
+  .legend{width:100%}
+  .chart{padding:20px 16px 18px}
+  .bars-area{padding-left:26px}
+}
+/* table */
+.table-card{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
+.table-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px 12px}
+.table-head h4{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.table-head span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.stats-table{width:100%;min-width:600px;border-collapse:collapse;font-size:13.5px}
+.stats-table th,.stats-table td{padding:12px 14px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats-table thead th{border-top:0;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding-top:8px}
+.stats-table th:first-child,.stats-table td:first-child{text-align:left;padding-left:24px;position:sticky;left:0;background:#fff;z-index:1}
+.stats-table thead th:first-child{background:#fff}
+.stats-table tbody tr{transition:background .2s var(--ease)}
+.stats-table tbody tr:hover{background:#F4F4F5}
+.stats-table tbody tr:hover td:first-child{background:#F4F4F5}
+.stats-table td b{font-weight:700}
+.stats-table .type-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c);transform:translateY(-1px)}
+.stats-table td.total,.stats-table th.total{font-weight:800;color:var(--ink)}
+.stats-table tfoot td{border-top:2px solid var(--line);font-weight:800;background:var(--bg-alt);font-size:14px}
+.stats-table tfoot td:first-child{background:var(--bg-alt)}
+.table-foot{padding:12px 24px 16px;font-size:12px;color:var(--muted);line-height:1.6}
+.table-foot b{color:var(--ink-2)}
+
+/* ---------- cases ---------- */
+#cases{--acc:var(--purple);--acc-ink:var(--purple-ink);background:var(--bg-alt)}
+.tabs{position:relative;display:flex;gap:4px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-pill{position:absolute;left:0;top:6px;height:calc(100% - 12px);width:0;border-radius:999px;background:var(--ink);box-shadow:0 10px 20px -12px rgba(24,24,27,.5);transition:transform .5s var(--ease),width .5s var(--ease);z-index:0}
+.tab{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink-2);white-space:nowrap;transition:color .3s var(--ease)}
+.tab i{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;opacity:.55}
+.tab:hover{color:var(--ink)}
+.tab.active{color:#fff}
+.tab.active i{opacity:.85}
+.tab:nth-of-type(1){--tc:var(--pink)}
+.tab:nth-of-type(2){--tc:var(--orange)}
+.tab:nth-of-type(3){--tc:var(--blue)}
+.tab:nth-of-type(4){--tc:var(--purple)}
+.tab:nth-of-type(5){--tc:var(--yellow)}
+.tab.active::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--tc);flex-shrink:0}
+.case-panel{display:grid;grid-template-columns:.82fr 1.18fr;gap:34px;margin-top:26px;align-items:start;transition:opacity .28s var(--ease),transform .28s var(--ease)}
+.case-panel.switching{opacity:0;transform:translateY(10px)}
+.case-meta{position:relative}
+.case-num{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.case-kr{margin-top:14px;font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.case-en{margin-top:4px;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.case-dl{margin-top:22px;display:grid;gap:16px}
+.case-dl dt{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.case-dl dd{font-size:15px;color:var(--ink-2);line-height:1.65;font-weight:600}
+.scope{display:flex;flex-wrap:wrap;gap:7px}
+.scope li{padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-2);box-shadow:0 1px 2px rgba(29,24,35,.04)}
+.scope li:nth-child(5n+1){border-color:var(--line)}
+.case-venue{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.case-venue svg{width:18px;height:18px;flex-shrink:0;color:var(--ink-2);margin-top:1px}
+.case-gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:128px;gap:10px}
+.photo{position:relative;overflow:hidden;border-radius:16px;padding:0;background:#E9E9ED;box-shadow:0 2px 8px rgba(24,24,27,.06);display:block;isolation:isolate}
+.photo:nth-child(1){grid-column:span 2;grid-row:span 2;border-radius:20px}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .5s var(--ease)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(24,24,27,.36));opacity:0;transition:opacity .4s var(--ease)}
+.photo:hover img{transform:scale(1.07)}
+.photo:hover::after{opacity:1}
+.photo-zoom{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:var(--ink);font-size:18px;font-weight:600;line-height:1;transform:translateY(6px) scale(.85);opacity:0;transition:opacity .3s var(--ease),transform .3s var(--ease);z-index:1}
+.photo:hover .photo-zoom{opacity:1;transform:none}
+.photo:focus-visible .photo-zoom{opacity:1;transform:none}
+@media (max-width:980px){
+  .case-panel{grid-template-columns:1fr;gap:22px}
+  .case-gallery{grid-auto-rows:104px}
+}
+@media (max-width:560px){
+  .case-gallery{grid-auto-rows:82px;gap:7px}
+  .photo{border-radius:12px}
+  .tab{padding:10px 14px;font-size:13px}
+}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(18,18,21,.90);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .28s var(--ease)}
+.lightbox[hidden]{display:none}
+.lightbox.open{opacity:1}
+.lb-figure{position:relative;max-width:min(1160px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;transform:scale(.96);transition:transform .32s var(--ease)}
+.lightbox.open .lb-figure{transform:none}
+.lb-figure img{max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;border-radius:14px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);background:#1C1C20}
+.lb-figure figcaption{color:rgba(255,255,255,.86);font-size:13.5px;font-weight:600;letter-spacing:.01em;text-align:center}
+.lb-count{position:absolute;left:50%;top:18px;transform:translateX(-50%);color:rgba(255,255,255,.8);font-size:12.5px;font-weight:800;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.lb-close,.lb-nav{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:24px;line-height:1;transition:background .25s var(--ease),transform .25s var(--ease)}
+.lb-close:hover,.lb-nav:hover{background:rgba(255,255,255,.26);transform:scale(1.06)}
+.lb-close{right:22px;top:18px}
+.lb-nav{top:50%;transform:translateY(-50%)}
+.lb-nav:hover{transform:translateY(-50%) scale(1.06)}
+.lb-prev{left:18px}
+.lb-next{right:18px}
+@media (max-width:640px){
+  .lb-prev{left:8px}.lb-next{right:8px}.lb-close{right:10px;top:10px}
+  .lb-nav,.lb-close{width:42px;height:42px;font-size:20px}
+}
+
+/* ---------- why (flip cards) ---------- */
+#why{--acc:var(--yellow);--acc-ink:var(--yellow-ink);background:var(--bg)}
+.why-group{margin-top:8px}
+.why-group + .why-group{margin-top:34px}
+.why-group-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.why-group-head i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.why-group-head h3{font-size:15px;font-weight:800;letter-spacing:.16em}
+.why-group-head span{font-size:12.5px;color:var(--muted);font-weight:600}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.flip{position:relative;perspective:1400px;height:318px;--c:var(--pink);--ci:var(--pink-ink);--cs:var(--pink-tint);transition:transform .35s var(--ease)}
+.flip:hover{transform:translateY(-5px)}
+.flip-btn{position:relative;width:100%;height:100%;display:block;text-align:left;border-radius:var(--radius);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.75,.25,1);will-change:transform}
+.flip-btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.flip.is-flipped .flip-btn{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--radius);padding:24px 24px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:box-shadow .4s var(--ease)}
+.face-front{background:#fff}
+.face-front::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c)}
+.face-front::after{display:none}
+.flip-btn:hover .face{box-shadow:0 22px 44px -26px rgba(24,24,27,.22)}
+.face-back{transform:rotateY(180deg);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 11%,#fff) 0%,#fff 68%);padding-top:46px}
+.face-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.face-num{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--ink);font-variant-numeric:tabular-nums}
+.face-ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--tint);color:var(--ink);flex-shrink:0;transition:background .35s var(--ease),color .35s var(--ease)}
+.flip-btn:hover .face-ic{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--ci)}
+.face-ic svg{width:24px;height:24px}
+.face-tag{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--muted)}
+.face-tag::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--c)}
+.face-title{position:relative;z-index:1;margin-top:6px;font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.25}
+.face-line{position:relative;z-index:1;margin-top:8px;font-size:13.5px;color:var(--ink-2);font-weight:600;line-height:1.55}
+.face-hint{position:relative;z-index:1;margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);opacity:.7;transition:opacity .3s var(--ease),color .3s var(--ease)}
+.face-hint svg{width:14px;height:14px;transition:transform .5s var(--ease)}
+.flip-btn:hover .face-hint{opacity:1;color:var(--ci)}
+.flip-btn:hover .face-hint svg{transform:rotate(180deg)}
+.back-head{position:absolute;left:24px;right:20px;top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:1}
+.back-head b{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--ci)}
+.back-head span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.back-list{position:relative;z-index:1;display:grid;gap:10px;margin-top:4px}
+.back-list li{position:relative;padding-left:24px;font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.5}
+.back-list li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;border-radius:50%;background:color-mix(in srgb,var(--c) 13%,#fff);box-shadow:inset 0 0 0 1.5px var(--c)}
+.back-list li::after{content:"";position:absolute;left:4.5px;top:7.5px;width:6px;height:3.5px;border-left:1.8px solid var(--ci);border-bottom:1.8px solid var(--ci);transform:rotate(-45deg)}
+.back-sum{position:relative;z-index:1;margin-top:auto;padding-top:14px;border-top:1px dashed color-mix(in srgb,var(--c) 34%,#fff);font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ci);line-height:1.4}
+.flip[data-color="orange"]{--c:var(--orange);--ci:var(--orange-ink);--cs:var(--orange-tint)}
+.flip[data-color="blue"]{--c:var(--blue);--ci:var(--blue-ink);--cs:var(--blue-tint)}
+.flip[data-color="purple"]{--c:var(--purple);--ci:var(--purple-ink);--cs:var(--purple-tint)}
+.flip[data-color="yellow"]{--c:var(--yellow);--ci:var(--yellow-ink);--cs:#FEF8CC}
+.flip[data-color="gray"]{--c:var(--gray);--ci:#52525B;--cs:#F0EEF3}
+@media (max-width:980px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.why-grid{grid-template-columns:1fr}.flip{height:292px}}
+.why-tip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:var(--muted);font-weight:600}
+.why-tip svg{width:16px;height:16px;color:var(--muted)}
+
+/* ---------- contact ---------- */
+#contact{--acc:var(--pink);--acc-ink:var(--pink-ink);background:var(--bg-alt);padding-bottom:0}
+.contact-panel{position:relative;overflow:hidden;border-radius:34px;padding:clamp(48px,6vw,88px) clamp(24px,5vw,72px);color:#fff;box-shadow:0 34px 70px -40px rgba(24,24,27,.40)}
+.contact-bg{position:absolute;inset:0;background:url("assets/cta-collage.jpg") center/cover no-repeat;transform:scale(1.02)}
+.contact-veil{position:absolute;inset:0;background:
+  radial-gradient(70% 90% at 50% 0%,rgba(24,24,27,.20),transparent 70%),
+  linear-gradient(180deg,rgba(18,18,21,.66),rgba(18,18,21,.86))}
+.contact-inner{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+.contact-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.82)}
+.contact-eyebrow::before{content:"";width:24px;height:2px;background:rgba(255,255,255,.6)}
+.contact-title{margin:20px 0 14px;font-size:clamp(32px,4.4vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.contact-lead{font-size:clamp(15px,1.4vw,19px);color:rgba(255,255,255,.88);font-weight:600;line-height:1.7;max-width:560px}
+.contact-sign{margin-top:22px;display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.28em;color:rgba(255,255,255,.72)}
+.contact-sign i{display:inline-block;width:6px;height:6px;border-radius:50%}
+.contact-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:38px;max-width:900px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;font-weight:700;color:#fff;transition:background .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
+a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+.chip svg{width:17px;height:17px;opacity:.9;flex-shrink:0}
+.chip em{font-style:normal;font-weight:700;color:rgba(255,255,255,.72);font-size:12.5px}
+.chip.is-empty{background:rgba(255,255,255,.07);border-style:dashed;border-color:rgba(255,255,255,.3);cursor:default}
+.chip.is-empty b{font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.9)}
+.contact-note{margin-top:18px;font-size:12px;color:rgba(255,255,255,.6);font-weight:600}
+@media (max-width:620px){.contact-chips{gap:8px}.chip{padding:10px 14px;font-size:13px}}
+
+/* ---------- footer ---------- */
+.site-footer{margin-top:clamp(56px,7vw,96px);background:#18181B;color:rgba(255,255,255,.72);position:relative}
+.footer-inner{display:grid;grid-template-columns:1.2fr 1fr auto;gap:30px;align-items:start;padding:44px 0 34px}
+.f-brand img{height:28px;filter:brightness(0) invert(1);opacity:.92}
+.f-brand p{margin-top:14px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.55);max-width:340px}
+.f-col h5{font-size:11.5px;letter-spacing:.16em;font-weight:800;color:rgba(255,255,255,.5);margin:0 0 12px}
+.f-col a{display:block;padding:5px 0;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.78);transition:color .25s var(--ease)}
+.f-col a:hover{color:#fff}
+.f-col p{font-size:13px;line-height:1.8;color:rgba(255,255,255,.62)}
+.f-top{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:12.5px;font-weight:700;color:rgba(255,255,255,.85);transition:background .25s var(--ease),transform .25s var(--ease)}
+.f-top:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:18px 0 26px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.42)}
+@media (max-width:860px){
+  .footer-inner{grid-template-columns:1fr 1fr;gap:24px}
+  .f-top-col{grid-column:span 2}
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important}
+  [data-reveal]{opacity:1!important;transform:none!important}
+  .stripe i{transform:none!important}
+  .bar-fill{transform:scaleY(1)!important}
+  .bar-val{opacity:1!important}
+  .shot{animation:none!important}
+  .hero-watermark{animation:none!important}
+  .flip-btn{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap hdr">
+    <a class="brand" href="#top" aria-label="(주)와라야 홈으로">
+      <img src="assets/logo-waraya.png" alt="WARAYA pairplay 로고" width="940" height="312">
+    </a>
+    <nav class="nav" aria-label="주요 섹션">
+      <a class="nav-link" href="#about" data-spy="about" style="--acc:var(--pink);--acc-ink:var(--pink-ink)">회사소개</a>
+      <a class="nav-link" href="#partners" data-spy="partners" style="--acc:var(--orange);--acc-ink:var(--orange-ink)">파트너십</a>
+      <a class="nav-link" href="#stats" data-spy="stats" style="--acc:var(--blue);--acc-ink:var(--blue-ink)">수행실적</a>
+      <a class="nav-link" href="#cases" data-spy="cases" style="--acc:var(--purple);--acc-ink:var(--purple-ink)">대표실적</a>
+      <a class="nav-link" href="#why" data-spy="why" style="--acc:var(--yellow);--acc-ink:var(--yellow-ink)">핵심역량</a>
+    </nav>
+    <a class="hdr-cta" href="#contact" data-spy="contact">문의하기
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+<nav class="m-nav" id="mnav" aria-label="모바일 메뉴">
+  <a href="#about" style="--acc:var(--pink)"><i></i>회사소개</a>
+  <a href="#partners" style="--acc:var(--orange)"><i></i>파트너십</a>
+  <a href="#stats" style="--acc:var(--blue)"><i></i>수행실적</a>
+  <a href="#cases" style="--acc:var(--purple)"><i></i>대표실적</a>
+  <a href="#why" style="--acc:var(--yellow)"><i></i>핵심역량</a>
+  <a href="#contact" style="--acc:var(--gray)"><i></i>문의하기</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<main id="top">
+<section class="hero" aria-label="와라야 소개">
+  <div class="hero-inner">
+    <div class="stripe" aria-hidden="true">
+      <i style="background:var(--pink);--i:0"></i>
+      <i style="background:var(--orange);--i:1"></i>
+      <i style="background:var(--blue);--i:2"></i>
+      <i style="background:var(--purple);--i:3"></i>
+      <i style="background:var(--yellow);--i:4"></i>
+      <i style="background:var(--gray-soft);--i:5"></i>
+    </div>
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <img class="hero-watermark" src="assets/logo-waraya.png" alt="" aria-hidden="true">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow" data-reveal>
+          <span class="dots" aria-hidden="true"><i style="background:var(--pink)"></i><i style="background:var(--orange)"></i><i style="background:var(--blue)"></i><i style="background:var(--purple)"></i><i style="background:var(--yellow)"></i></span>
+          MICE 전문 에이전시 · SINCE 2018
+        </span>
+        <h1 data-reveal style="--d:1">사람과 브랜드,<br>그리고 경험을 잇는<br><span class="grad">MICE 전문 에이전시</span></h1>
+        <p class="hero-lead" data-reveal style="--d:2">와라야는 <b>PairPlay</b> 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시입니다. 2018년 4월 11일 설립 이후, 4년간 219건의 운영행사를 이어 왔습니다.</p>
+        <div class="hero-cta" data-reveal style="--d:3">
+          <a class="btn btn-primary" href="#about">회사소개 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#stats">수행실적 살펴보기</a>
+        </div>
+        <div class="hero-kpis" data-reveal style="--d:4">
+          <div class="hero-kpi"><b>219건</b><span>4년 운영행사</span></div>
+          <div class="hero-kpi"><b>13,029명</b><span>누적 참석자</span></div>
+          <div class="hero-kpi"><b>1,663명</b><span>최대 운영 규모</span></div>
+          <div class="hero-kpi"><b>64개국</b><span>국제행사 경험</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-blob"></div>
+        <figure class="shot shot-a">
+          <img src="assets/case-corporate-1.jpg" alt="" width="1500" height="786">
+          <figcaption><i style="background:var(--ink)"></i>Corporate Meetings &amp; POA</figcaption>
+        </figure>
+        <figure class="shot shot-b">
+          <img src="assets/case-medical-1.jpg" alt="" width="568" height="298">
+          <figcaption><i style="background:var(--ink)"></i>Medical Symposium</figcaption>
+        </figure>
+        <figure class="shot shot-c">
+          <img src="assets/case-scientific-1.jpg" alt="" width="1500" height="786">
+          <figcaption><i style="background:var(--ink)"></i>Scientific Congress</figcaption>
+        </figure>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#about" aria-label="아래로 스크롤">
+      <span>SCROLL</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+    </a>
+    <div class="stripe rev" aria-hidden="true">
+      <i style="background:var(--gray-soft);--i:0"></i>
+      <i style="background:var(--yellow);--i:1"></i>
+      <i style="background:var(--purple);--i:2"></i>
+      <i style="background:var(--blue);--i:3"></i>
+      <i style="background:var(--orange);--i:4"></i>
+      <i style="background:var(--pink);--i:5"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec" id="about">
+  <div class="sec-tint" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">About · 회사소개</span>
+      <h2 class="sec-title">PairPlay — 사람과 브랜드,<br>그리고 경험을 연결합니다.</h2>
+    </div>
+    <div class="about-top">
+      <div data-reveal>
+        <p class="about-quote">“와라야는 <em>PairPlay</em> 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 <em>MICE 전문 에이전시</em>입니다.”</p>
+        <p class="about-text">행사 기획부터 현장 운영, 제작물과 영상까지. 와라야는 하나의 행사가 하나의 팀처럼 움직이도록 설계하고 운영합니다.</p>
+      </div>
+      <dl class="about-facts" data-reveal style="--d:1">
+        <div class="fact">
+          <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.8v3.6M16 2.8v3.6"/></svg></span>
+          <div><dt>설립연도</dt><dd>2018년 4월 11일</dd></div>
+        </div>
+        <div class="fact">
+          <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.4 3.2-5.4 6.5-5.4s5.9 2 6.5 5.4"/><circle cx="17.2" cy="9.2" r="2.6"/><path d="M16.4 14.9c2.7.2 4.6 1.9 5.1 4.6"/></svg></span>
+          <div><dt>인력구성</dt><dd>마케팅팀 · 국제회의팀 · 디자인팀 · 재경/관리팀</dd></div>
+        </div>
+        <div class="fact">
+          <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3z"/></svg></span>
+          <div><dt>슬로건</dt><dd>PairPlay <small>— 사람과 브랜드, 경험을 페어링하다</small></dd></div>
+        </div>
+      </dl>
+    </div>
+
+    <!-- 사업분야 -->
+    <div class="sub-head" data-reveal><h3>사업분야</h3><span>BUSINESS AREA</span></div>
+    <div class="biz-grid">
+      <article class="biz" data-reveal>
+        <span class="biz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9.5l8-5 8 5V20"/><path d="M9 20v-6h6v6M3 20h18"/></svg></span>
+        <h4><span>MICE</span>행사 대행 · 회의 기획/실행</h4>
+        <ul>
+          <li>행사 대행</li>
+          <li>회의 기획 / 실행 — 메디컬 · 이벤트 · 기업내부 · 국제회의 등</li>
+        </ul>
+      </article>
+      <article class="biz" data-reveal style="--d:1">
+        <span class="biz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7a3.5 3.5 0 0 0-5-5l-7 7v5h5z"/><path d="M14.5 6.5l3 3M4 21h5"/></svg></span>
+        <h4><span>DESIGN</span>Creative Design</h4>
+        <ul>
+          <li>Creative design</li>
+          <li>광고 홍보 design</li>
+          <li>CI / BI 개발</li>
+          <li>Gift &amp; pop design</li>
+        </ul>
+      </article>
+      <article class="biz" data-reveal style="--d:2">
+        <span class="biz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="13.5" height="11" rx="2.5"/><path d="M16 10.5l5.5-3v9l-5.5-3z"/></svg></span>
+        <h4><span>PHOTO / MOVIE</span>영상 촬영 · 제작</h4>
+        <ul>
+          <li>영상 촬영</li>
+          <li>영상 제작 / 편집</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- 조직도 -->
+    <div class="sub-head" data-reveal><h3>조직도</h3><span>MANPOWER</span></div>
+    <div class="org" id="org" data-reveal>
+      <p class="org-note">CEO 1인 · Design Team 2인 · Marketing Team 7인 구성 (2026 회사소개서 기준)</p>
+      <div class="org-ceo">
+        <div class="ceo-card"><b>CEO</b><span>정영석 대표</span></div>
+      </div>
+      <div class="org-teams">
+        <div class="team team-design">
+          <div class="team-h"><i></i>Design Team<small>2명</small></div>
+          <div class="members">
+            <div class="member lead"><b>정성남</b><span>실장 · Creative Director</span></div>
+            <div class="member"><b>권아영</b><span>매니저 · Creative Director</span></div>
+          </div>
+        </div>
+        <div class="team team-marketing" style="--acc:var(--blue)">
+          <div class="team-h"><i></i>Marketing Team<small>7명</small></div>
+          <div class="members">
+            <div class="member lead"><b>전은진</b><span>과장 · Senior Account Executive</span></div>
+            <div class="member lead"><b>송선미</b><span>과장 · Senior Account Executive</span></div>
+            <div class="member"><b>최성헌</b><span>매니저 · Account Executive</span></div>
+            <div class="member"><b>김희재</b><span>매니저 · Account Executive</span></div>
+            <div class="member"><b>고형빈</b><span>매니저 · Account Executive</span></div>
+            <div class="member"><b>김태연</b><span>매니저 · Account Executive</span></div>
+            <div class="member"><b>이자연</b><span>매니저 · Account Executive</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="sec" id="partners">
+  <div class="sec-tint" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Partners · 파트너십</span>
+      <h2 class="sec-title">함께해 온 파트너</h2>
+      <p class="sec-lead">제약·의료, 학술, 공공 분야의 파트너와 함께해 왔습니다.</p>
+    </div>
+    <div class="partner-grid" id="partnerGrid"></div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="sec" id="stats">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Track Record · 수행실적</span>
+      <h2 class="sec-title">숫자로 보는 와라야</h2>
+      <p class="sec-lead">2023년부터 2026년까지, 4년간의 운영행사 실적입니다. 차트와 표에 마우스를 올리면 자세한 수치를 볼 수 있습니다.</p>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="charts" data-reveal>
+      <div class="chart" id="barChart">
+        <div class="chart-title">연도별 운영행사 <span>단위: 건</span></div>
+        <p class="chart-sub">2023년 39건 → 2025년 73건</p>
+        <div class="bars-area">
+          <div class="bars-grid" aria-hidden="true"></div>
+          <div class="bars-y" aria-hidden="true"><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div>
+          <div class="bars" id="bars" role="img" aria-label="연도별 운영행사: 2023년 39건, 2024년 50건, 2025년 73건, 2026년 57건"></div>
+        </div>
+      </div>
+      <div class="chart" id="donutChart">
+        <div class="chart-title">유형별 운영행사 <span>총 219건</span></div>
+        <p class="chart-sub">숙박형 행사가 93건(42.5%)으로 가장 많습니다.</p>
+        <div class="donut-wrap">
+          <div class="donut-box" id="donutBox">
+            <svg viewBox="0 0 200 200" id="donutSvg" role="img" aria-label="유형별 운영행사 비중 도넛 차트"></svg>
+            <div class="donut-center"><strong id="donutNum">219</strong><span id="donutLabel">총 운영행사</span></div>
+          </div>
+          <ul class="legend" id="legend"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-card" data-reveal>
+      <div class="table-head"><h4>연도별 · 유형별 수행실적</h4><span>단위: 건</span></div>
+      <div class="table-scroll">
+        <table class="stats-table" id="statsTable">
+          <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">2023년부터 2026년까지 유형별 운영행사 수</caption>
+        </table>
+      </div>
+      <p class="table-foot">2023–2026년 운영행사 기준. 숙박형 행사 비중은 <b>93 / 219 = 42.5%</b>이며, 유형별 합계 219건은 연도별 합계(39 + 50 + 73 + 57)와 일치합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASES ============ -->
+<section class="sec" id="cases">
+  <div class="sec-tint" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Featured Cases · 대표 수행실적</span>
+      <h2 class="sec-title">다섯 가지 현장</h2>
+      <p class="sec-lead">제약·의료 심포지엄부터 기업 미팅, 학회, 공공·소비자 프로그램, 웨비나까지 — 와라야가 운영한 대표 수행실적입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+    </div>
+    <div class="tabs" id="caseTabs" role="tablist" aria-label="대표 수행실적 분류">
+      <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
+    </div>
+    <article class="case-panel" id="casePanel" aria-live="polite"></article>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="sec" id="why">
+  <div class="sec-tint" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Why WARAYA · 핵심역량</span>
+      <h2 class="sec-title">체계로 운영하고, 사람으로 완성한다.</h2>
+      <p class="sec-lead">SYSTEM 01–03과 PEOPLE 04–06, 여섯 가지 핵심역량이 하나의 행사를 완성합니다.</p>
+    </div>
+    <div class="why-group">
+      <div class="why-group-head" style="--c:var(--blue)" data-reveal><i></i><h3>SYSTEM</h3><span>운영의 체계 — 01 · 02 · 03</span></div>
+      <div class="why-grid" id="whySystem"></div>
+    </div>
+    <div class="why-group">
+      <div class="why-group-head" style="--c:var(--pink)" data-reveal><i></i><h3>PEOPLE</h3><span>사람의 완성 — 04 · 05 · 06</span></div>
+      <div class="why-grid" id="whyPeople"></div>
+    </div>
+    <p class="why-tip" data-reveal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 4v7h-7"/></svg>
+      카드를 누르면(또는 Enter) 뒤집혀 세부 실행 항목을 보여 줍니다. 한 번 더 누르면 앞면으로 돌아옵니다.
+    </p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="contact-panel" data-reveal>
+      <div class="contact-bg" aria-hidden="true"></div>
+      <div class="contact-veil" aria-hidden="true"></div>
+      <div class="contact-inner">
+        <span class="contact-eyebrow">Contact · 문의하기</span>
+        <h2 class="contact-title">페어링 하시겠습니까?</h2>
+        <p class="contact-lead">행사의 성공을 넘어 더 큰 가치를 만들겠습니다.</p>
+        <span class="contact-sign" aria-hidden="true">
+          <i style="background:var(--pink)"></i><i style="background:var(--orange)"></i><i style="background:var(--blue)"></i><i style="background:var(--purple)"></i><i style="background:var(--yellow)"></i>
+          PAIRPLAY, WARAYA
+        </span>
+        <div class="contact-chips" id="contactChips"></div>
+        <p class="contact-note" id="contactNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="stripe" aria-hidden="true">
+    <i style="background:var(--pink)"></i>
+    <i style="background:var(--orange)"></i>
+    <i style="background:var(--blue)"></i>
+    <i style="background:var(--purple)"></i>
+    <i style="background:var(--yellow)"></i>
+    <i style="background:var(--gray-soft)"></i>
+  </div>
+  <div class="wrap footer-inner">
+    <div class="f-brand">
+      <img src="assets/logo-waraya.png" alt="WARAYA 로고" width="940" height="312" loading="lazy">
+      <p>(주)와라야 · 가치놀다<br>사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시</p>
+    </div>
+    <div class="f-col">
+      <h5>COMPANY</h5>
+      <p>대표 정영석<br>설립 2018년 4월 11일<br>마케팅팀 · 국제회의팀 · 디자인팀 · 재경/관리팀</p>
+    </div>
+    <div class="f-col f-top-col">
+      <h5>MENU</h5>
+      <a href="#about">회사소개</a>
+      <a href="#stats">수행실적</a>
+      <a href="#cases">대표 수행실적</a>
+      <a href="#why">핵심역량</a>
+      <a href="#contact">문의하기</a>
+    </div>
+  </div>
+  <div class="wrap f-bottom">
+    <span>© 2027 (주)와라야 WARAYA. All rights reserved.</span>
+    <span>본 페이지의 모든 수치는 (주)와라야 2026 회사소개서를 기준으로 합니다.</span>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="행사 사진 크게 보기" hidden>
+  <div class="lb-count" id="lbCount">1 / 6</div>
+  <button class="lb-close" id="lbClose" aria-label="닫기 (Esc)">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진 (←)">‹</button>
+  <figure class="lb-figure"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진 (→)">›</button>
+</div>
+
+<noscript>
+  <style>.lightbox{display:none}[data-reveal]{opacity:1;transform:none}</style>
+  <div style="position:fixed;left:12px;right:12px;bottom:12px;background:#18181B;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;z-index:200;text-align:center">이 페이지는 JavaScript를 켜면 차트·탭·카드 뒤집기 등의 인터랙션을 사용할 수 있습니다.</div>
+</noscript>
+
+<script>
+/* =========================================================
+   1) 설정 — 여기만 고치면 됩니다
+   ========================================================= */
+const CONFIG = {
+  /* 문의하기 연락처 — 비워 두면 "준비 중" 배지가 표시됩니다. 값이 있으면 클릭 가능한 버튼이 됩니다. */
+  email:     "",   // 예: "hello@waraya.co.kr"
+  phone:     "",   // 예: "02-0000-0000"
+  address:   "",   // 예: "서울특별시 성동구 ..."
+  website:   "",   // 예: "https://www.waraya.co.kr"
+  instagram: "",   // 예: "https://www.instagram.com/waraya"
+
+  /* 조직도에 직원 실명 표시 여부 — 공개 배포 전에 꼭 확인하세요. false면 이름이 흐려집니다. */
+  showStaffNames: true
+};
+
+/* =========================================================
+   2) 데이터 — 2026 회사소개서(PDF)에서 확인한 값만 사용
+   ========================================================= */
+const DATA = {
+  years: [
+    { year: 2023, value: 39 },
+    { year: 2024, value: 50 },
+    { year: 2025, value: 73 },
+    { year: 2026, value: 57 }
+  ],
+  types: [
+    { name: "숙박",     value: 93, byYear: [27, 23, 23, 20], color: "--blue",   colorHex: "#3E73A8" },
+    { name: "학술행사", value: 63, byYear: [9, 12, 23, 19],  color: "--purple", colorHex: "#7A4E9E" },
+    { name: "당일",     value: 35, byYear: [2, 0, 20, 13],   color: "--orange", colorHex: "#D9793F" },
+    { name: "웨비나",   value: 18, byYear: [0, 10, 5, 3],    color: "--yellow", colorHex: "#D6B43C" },
+    { name: "기업행사", value: 8,  byYear: [1, 4, 1, 2],     color: "--pink",   colorHex: "#BE3D7E" },
+    { name: "정부행사", value: 2,  byYear: [0, 1, 1, 0],     color: "--gray",   colorHex: "#9A9AA3" }
+  ],
+  kpis: [
+    { value: 219,   unit: "건",  label: "4년 운영행사",     note: "2023 – 2026",          color: "--blue",   ink: "--blue-ink",   tint: "--blue-tint" },
+    { value: 93,    unit: "건",  label: "숙박형 행사",      note: "전체의 42.5%",         color: "--purple", ink: "--purple-ink", tint: "--purple-tint" },
+    { value: 13029, unit: "명",  label: "누적 참석자",      note: "4년간 누적",           color: "--pink",   ink: "--pink-ink",   tint: "--pink-tint" },
+    { value: 1663,  unit: "명",  label: "최대 운영 규모",   note: "단일 행사 최대 인원",  color: "--orange", ink: "--orange-ink", tint: "--orange-tint" },
+    { value: 64,    unit: "개국", label: "국제행사 참여 국가", note: "최대 1,663명 규모",  color: "--yellow", ink: "--yellow-ink", tint: "--yellow-tint" }
+  ],
+  partners: [
+    { file: "partner-01-hanlim.png",  name: "한림제약" },
+    { file: "partner-02-ankook.png",  name: "안국약품" },
+    { file: "partner-03-samil.png",   name: "Samil" },
+    { file: "partner-04-bukwang.png", name: "부광약품" },
+    { file: "partner-05-yuyu.png",    name: "Yuyu" },
+    { file: "partner-06-arthrex.png", name: "Arthrex" },
+    { file: "partner-07-galderma.png",name: "GALDERMA" },
+    { file: "partner-08-candela.png", name: "CANDELA" },
+    { file: "partner-09-cynosure.png",name: "CYNOSURE LUTRONIC" },
+    { file: "partner-10-zplab.png",   name: "ZP LAB" },
+    { file: "partner-11-keri.png",    name: "KERI 한국전기연구원" },
+    { file: "partner-12-mof.png",     name: "해양수산부" }
+  ],
+  cases: [
+    {
+      kr: "제약·의료 심포지엄", en: "Medical Symposium",
+      overview: "숙박형 심포지엄 · Faculty 80–200명",
+      scope: ["기획 및 운영", "참석자 관리", "제작물", "현장 운영", "결과보고"],
+      venue: "행사 규모와 목적에 최적화된 장소 제안",
+      photos: ["case-medical-1.jpg","case-medical-2.jpg","case-medical-3.jpg","case-medical-4.jpg","case-medical-5.jpg","case-medical-6.jpg"]
+    },
+    {
+      kr: "기업 미팅 & POA", en: "Corporate Meetings & POA",
+      overview: "숙박형 행사지원 · Faculty 80–100명",
+      scope: ["기획 및 운영", "참석자 관리", "제작물", "현장 운영", "결과보고"],
+      venue: "행사 규모와 목적에 최적화된 장소 제안",
+      photos: ["case-corporate-1.jpg","case-corporate-2.jpg","case-corporate-3.jpg","case-corporate-4.jpg","case-corporate-5.jpg","case-corporate-6.jpg"]
+    },
+    {
+      kr: "학회 및 학술대회", en: "Scientific Congress & Conferences",
+      overview: "숙박형 심포지엄 · Faculty 80–100명",
+      scope: ["기획 및 운영", "참석자 관리", "제작물", "현장 운영", "결과보고"],
+      venue: "행사 규모와 목적에 최적화된 장소 제안",
+      photos: ["case-scientific-1.jpg","case-scientific-2.jpg","case-scientific-3.jpg","case-scientific-4.jpg","case-scientific-5.jpg","case-scientific-6.jpg"]
+    },
+    {
+      kr: "공공·소비자 프로그램", en: "Public & Consumer Experiences",
+      overview: "숙박형 심포지엄 · Faculty 100–200명",
+      scope: ["브랜드 체험 프로그램 기획", "팝업 및 프로모션 공간 기획", "현장 운영 및 고객 응대", "운영 결과 보고"],
+      venue: "",
+      photos: ["case-public-1.jpg","case-public-2.jpg","case-public-3.jpg","case-public-4.jpg","case-public-5.jpg","case-public-6.jpg"]
+    },
+    {
+      kr: "웨비나 & 하이브리드", en: "Webinar & Hybrid Meetings",
+      overview: "온라인 강의",
+      scope: ["온라인 등록 시스템 운영", "실시간 송출 및 기술 지원", "참가자 질의응답 및 참여 지원", "접속현황 분석 및 결과 보고"],
+      venue: "",
+      photos: ["case-webinar-1.jpg","case-webinar-2.jpg","case-webinar-3.jpg","case-webinar-4.jpg","case-webinar-5.jpg","case-webinar-6.jpg"]
+    }
+  ],
+  why: [
+    { no: "01", group: "SYSTEM", color: "pink",   en: "One PM, One Communication", line: "한 명의 PM이 처음부터 끝까지",
+      items: ["전담 책임 운영", "직접 TM 및 참석자 이력 관리", "표준화된 업무 관리 시스템"], summary: "업무 공백 없는 안정적인 PM 운영", icon: "people" },
+    { no: "02", group: "SYSTEM", color: "orange", en: "Technical Production", line: "기술로 완성하는 행사 품질",
+      items: ["자체 Webinar Platform", "AV · LED 통합 시스템", "사전 리허설 기반 품질 검증"], summary: "행사 맞춤형 Technical Solution", icon: "gear" },
+    { no: "03", group: "SYSTEM", color: "blue",   en: "Risk Management", line: "예측되는 리스크까지 미리 관리",
+      items: ["단계별 Check List", "돌발상황 대응 프로세스", "운영 이력 기반 선제 대응"], summary: "예측 가능한 리스크까지 관리", icon: "bulb" },
+    { no: "04", group: "PEOPLE", color: "purple", en: "Compliance", line: "규정을 지키는 안정적인 운영",
+      items: ["CP 교육 정기 시행", "공정경쟁규약 준수", "제약 행사 운영 표준 적용"], summary: "규정 기반의 안정적인 행사 운영", icon: "globe" },
+    { no: "05", group: "PEOPLE", color: "yellow", en: "Information Security", line: "개인정보와 자료를 철저하게",
+      items: ["개인정보 보호 교육", "정보보안 협약서 작성", "NAS 기반 자료 관리·보안 프로그램 운영"], summary: "철저한 개인정보 및 정보보안 관리", icon: "lock" },
+    { no: "06", group: "PEOPLE", color: "gray",   en: "Hospitality", line: "고객의 신뢰를 만드는 응대",
+      items: ["서비스 마인드 교육", "기본 예절 및 응대 교육", "HCP 중심 응대 프로세스"], summary: "고객 신뢰를 만드는 서비스 마인드", icon: "heart" }
+  ]
+};
+
+const ICONS = {
+  people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.6c.6-3.2 3-5 6.2-5s5.6 1.8 6.2 5"/><circle cx="17.4" cy="9.4" r="2.4"/><path d="M16.8 14.9c2.5.2 4.2 1.8 4.6 4.3"/></svg>',
+  gear:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6L17 17M7 7L5.4 5.4"/><circle cx="12" cy="12" r="8.2"/></svg>',
+  bulb:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
+  globe:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9z"/></svg>',
+  lock:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg>',
+  heart:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.4-4.6-7.4-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.4 2.6c0 5.4-7.4 10-7.4 10z"/></svg>',
+  mail:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
+  phone:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4-2 1.5a12 12 0 0 0 5.7 5.7l1.5-2 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5C9.4 18.8 5.2 14.6 4.5 6.2A2.5 2.5 0 0 1 5 3.5z"/></svg>',
+  pin:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+  web:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9z"/></svg>',
+  insta:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 4v7h-7"/></svg>',
+  pin2:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>'
+};
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt = n => n.toLocaleString("ko-KR");
+
+/* =========================================================
+   3) 헤더 · 스크롤 스파이 · 진행 바 · 모바일 메뉴
+   ========================================================= */
+(function header() {
+  const header = $("#siteHeader");
+  const progress = $("#progress");
+  const links = $$(".nav-link, .hdr-cta");
+  const sections = links.map(a => document.getElementById(a.dataset.spy)).filter(Boolean);
+
+  function onScroll() {
+    header.classList.toggle("scrolled", window.scrollY > 8);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const id = e.target.id;
+      links.forEach(a => a.classList.toggle("active", a.dataset.spy === id));
+    });
+  }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+  sections.forEach(s => spy.observe(s));
+
+  // mobile menu
+  const burger = $("#burger"), mnav = $("#mnav");
+  const setMenu = open => {
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    mnav.classList.toggle("open", open);
+  };
+  burger.addEventListener("click", () => setMenu(!mnav.classList.contains("open")));
+  $$("a", mnav).forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 1080) setMenu(false); });
+})();
+
+/* =========================================================
+   4) 등장 애니메이션 (IntersectionObserver)
+   ========================================================= */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); revealObserver.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+function observeReveals(root = document) { $$("[data-reveal]:not(.in)", root).forEach(el => revealObserver.observe(el)); }
+
+/* =========================================================
+   5) 파트너 로고
+   ========================================================= */
+(function partners() {
+  const grid = $("#partnerGrid");
+  const colors = ["--pink", "--orange", "--blue", "--purple", "--yellow", "--gray"];
+  DATA.partners.forEach((p, i) => {
+    const el = document.createElement("div");
+    el.className = "partner";
+    el.dataset.reveal = "";
+    el.style.setProperty("--d", i % 4);
+    el.style.setProperty("--c", `var(${colors[i % colors.length]})`);
+    el.innerHTML = `<div class="partner-logo"><img src="assets/${p.file}" alt="${p.name} 로고" loading="lazy"></div><span class="partner-name">${p.name}</span>`;
+    grid.appendChild(el);
+  });
+})();
+
+/* =========================================================
+   6) 수행실적 — KPI · 막대 · 도넛 · 표
+   ========================================================= */
+function buildKPIs() {
+  const wrap = $("#kpis");
+  DATA.kpis.forEach((k, i) => {
+    const el = document.createElement("div");
+    el.className = "kpi";
+    el.dataset.reveal = "";
+    el.style.setProperty("--d", i);
+    el.style.setProperty("--c", `var(${k.color})`);
+    el.style.setProperty("--ci", `var(${k.ink})`);
+    el.style.setProperty("--cs", `var(${k.tint})`);
+    el.innerHTML = `<div class="kpi-num"><span data-count="${k.value}">${reduceMotion ? fmt(k.value) : 0}</span><small>${k.unit}</small></div>
+                    <div class="kpi-label">${k.label}</div>
+                    <div class="kpi-note">${k.note}</div>`;
+    wrap.appendChild(el);
+  });
+}
+
+function buildBars() {
+  const bars = $("#bars");
+  const max = 80;
+  DATA.years.forEach((d, i) => {
+    const col = document.createElement("div");
+    col.className = "bar-col";
+    col.style.setProperty("--i", i);
+    col.style.setProperty("--h", (d.value / max * 100).toFixed(2) + "%");
+    col.innerHTML = `<div class="bar-track"><span class="bar-val">${d.value}</span><i class="bar-fill" aria-hidden="true"></i></div><div class="bar-year">${d.year}</div>`;
+    bars.appendChild(col);
+  });
+}
+
+const DONUT_R = 74, DONUT_C = 2 * Math.PI * DONUT_R;
+function buildDonut() {
+  const svg = $("#donutSvg"), legend = $("#legend"), box = $("#donutBox");
+  const total = DATA.types.reduce((a, t) => a + t.value, 0);
+  const NS = "http://www.w3.org/2000/svg";
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("transform", "rotate(-90 100 100)");
+  svg.appendChild(g);
+  const bg = document.createElementNS(NS, "circle");
+  bg.setAttribute("cx", 100); bg.setAttribute("cy", 100); bg.setAttribute("r", DONUT_R);
+  bg.setAttribute("fill", "none"); bg.setAttribute("stroke", "#ECEDF0"); bg.setAttribute("stroke-width", 22);
+  svg.insertBefore(bg, g);
+
+  const numEl = $("#donutNum"), labelEl = $("#donutLabel");
+  let acc = 0;
+  // y-axis labels (0 at bottom, 80 at top) — aligned to the 25% grid lines
+  const yAxis = $(".bars-y");
+  yAxis.innerHTML = [80, 60, 40, 20, 0].map(v => `<span style="top:${(1 - v / 80) * 100}%">${v}</span>`).join("");
+  DATA.types.forEach((t, i) => {
+    const frac = t.value / total;
+    const len = frac * 100;
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("class", "donut-seg");
+    c.setAttribute("cx", 100); c.setAttribute("cy", 100); c.setAttribute("r", DONUT_R);
+    c.setAttribute("fill", "none");
+    c.setAttribute("stroke", t.colorHex);
+    c.setAttribute("stroke-width", 22);
+    c.setAttribute("stroke-linecap", "butt");
+    c.setAttribute("pathLength", 100);
+    c.setAttribute("stroke-dasharray", `0 100`);
+    c.setAttribute("stroke-dashoffset", (-acc * 100).toFixed(3));
+    c.style.transitionDelay = (reduceMotion ? 0 : i * 0.1 + 0.15) + "s";
+    c.dataset.len = len.toFixed(3);
+    g.appendChild(c);
+    acc += frac;
+
+    const li = document.createElement("li");
+    li.style.setProperty("--c", t.colorHex);
+    li.dataset.i = i;
+    li.innerHTML = `<i></i><b>${t.name}</b><em>${t.value}건</em><span>${(frac * 100).toFixed(1)}%</span>`;
+    legend.appendChild(li);
+
+    const show = () => {
+      box.classList.add("dim");
+      c.classList.add("hot"); li.classList.add("hot");
+      numEl.textContent = t.value;
+      labelEl.textContent = `${t.name} · ${(frac * 100).toFixed(1)}%`;
+    };
+    const hide = () => {
+      box.classList.remove("dim");
+      c.classList.remove("hot"); li.classList.remove("hot");
+      numEl.textContent = total;
+      labelEl.textContent = "총 운영행사";
+    };
+    c.addEventListener("mouseenter", show); c.addEventListener("mouseleave", hide);
+    li.addEventListener("mouseenter", show); li.addEventListener("mouseleave", hide);
+  });
+
+  // animate when the chart scrolls in
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      $$(".donut-seg", svg).forEach((c, i) => {
+        setTimeout(() => { c.setAttribute("stroke-dasharray", `${c.dataset.len} ${(100 - +c.dataset.len).toFixed(3)}`); }, reduceMotion ? 0 : i * 100);
+      });
+      io.disconnect();
+    });
+  }, { threshold: 0.35 });
+  io.observe(box);
+}
+
+function buildTable() {
+  const table = $("#statsTable");
+  const totalOf = (arr) => arr.reduce((a, b) => a + b, 0);
+  const colTotals = DATA.years.map((_, i) => DATA.types.reduce((a, t) => a + t.byYear[i], 0));
+  const grand = totalOf(colTotals);
+
+  let html = `<thead><tr><th scope="col">유형</th>${DATA.years.map(y => `<th scope="col">${y.year}</th>`).join("")}<th scope="col" class="total">합계</th></tr></thead><tbody>`;
+  DATA.types.forEach(t => {
+    html += `<tr style="--c:${t.colorHex}"><td><span class="type-dot"></span><b>${t.name}</b></td>${t.byYear.map(v => `<td>${v}</td>`).join("")}<td class="total">${t.value}</td></tr>`;
+  });
+  html += `</tbody><tfoot><tr><td>연도별 합계</td>${colTotals.map(v => `<td>${v}</td>`).join("")}<td>${grand}</td></tr></tfoot>`;
+  table.innerHTML = html;
+}
+
+/* count-up */
+function runCountUp() {
+  $$("[data-count]").forEach(el => {
+    const target = +el.dataset.count;
+    if (reduceMotion) { el.textContent = fmt(target); return; }
+    const dur = 1500, t0 = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(Math.round(target * e));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+(function stats() {
+  buildKPIs(); buildBars(); buildDonut(); buildTable();
+  observeReveals();
+
+  const sec = $("#stats");
+  let done = false;
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => {
+      if (!e.isIntersecting || done) return;
+      done = true;
+      runCountUp();
+      $("#barChart").classList.add("in");
+      io.disconnect();
+    });
+  }, { threshold: 0.18 });
+  io.observe(sec);
+})();
+
+/* =========================================================
+   7) 대표 수행실적 — 탭 + 갤러리 + 라이트박스
+   ========================================================= */
+let activeCase = 0;
+let lbIndex = 0, lbTrigger = null;
+
+function renderTabs() {
+  const tabs = $("#caseTabs"), pill = $("#tabPill");
+  DATA.cases.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (i === 0 ? " active" : "");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.dataset.i = i;
+    b.innerHTML = `<i>${String(i + 1).padStart(2, "0")}</i>${c.kr}`;
+    b.addEventListener("click", () => selectCase(i));
+    tabs.appendChild(b);
+  });
+  requestAnimationFrame(() => movePill(0, false));
+  window.addEventListener("resize", () => movePill(activeCase, false));
+}
+function movePill(i, animate = true) {
+  const tabs = $("#caseTabs"), pill = $("#tabPill"), btn = $$(".tab", tabs)[i];
+  if (!btn) return;
+  if (!animate) pill.style.transition = "none";
+  pill.style.width = btn.offsetWidth + "px";
+  pill.style.transform = `translateX(${btn.offsetLeft}px)`;
+  if (!animate) { void pill.offsetWidth; pill.style.transition = ""; }
+  // keep active tab visible on narrow screens
+  if (tabs.scrollWidth > tabs.clientWidth + 4) {
+    const target = btn.offsetLeft - (tabs.clientWidth - btn.offsetWidth) / 2;
+    tabs.scrollTo({ left: Math.max(0, target), behavior: animate && !reduceMotion ? "smooth" : "auto" });
+  }
+}
+function casePanelHTML(c, idx) {
+  const n = String(idx + 1).padStart(2, "0"), total = String(DATA.cases.length).padStart(2, "0");
+  const scope = c.scope.map(s => `<li>${s}</li>`).join("");
+  const photos = c.photos.map((f, i) =>
+    `<button class="photo" type="button" data-i="${i}" aria-label="${c.kr} 현장 사진 ${i + 1} 크게 보기">
+       <img src="assets/${f}" alt="${c.kr} 현장 사진 ${i + 1}" loading="lazy" decoding="async">
+       <span class="photo-zoom" aria-hidden="true">＋</span>
+     </button>`).join("");
+  return `
+    <div class="case-meta">
+      <span class="case-num">CASE ${n} / ${total}</span>
+      <h3 class="case-kr">${c.kr}</h3>
+      <p class="case-en">${c.en}</p>
+      <dl class="case-dl">
+        <div><dt>Project Overview</dt><dd>${c.overview}</dd></div>
+        <div><dt>Our Scope</dt><dd><ul class="scope">${scope}</ul></dd></div>
+        ${c.venue ? `<div class="case-venue">${ICONS.pin2}<span>${c.venue}</span></div>` : ""}
+      </dl>
+    </div>
+    <div class="case-gallery" role="group" aria-label="${c.kr} 현장 사진">${photos}</div>`;
+}
+function renderCasePanel(idx) {
+  const panel = $("#casePanel"), c = DATA.cases[idx];
+  panel.innerHTML = casePanelHTML(c, idx);
+  $$(".photo", panel).forEach(btn => btn.addEventListener("click", () => openLightbox(idx, +btn.dataset.i, btn)));
+}
+function selectCase(i) {
+  if (i === activeCase) return;
+  activeCase = i;
+  $$("#caseTabs .tab").forEach((b, k) => {
+    b.classList.toggle("active", k === i);
+    b.setAttribute("aria-selected", k === i ? "true" : "false");
+  });
+  movePill(i, true);
+  const panel = $("#casePanel");
+  if (reduceMotion) { renderCasePanel(i); return; }
+  panel.classList.add("switching");
+  setTimeout(() => {
+    renderCasePanel(i);
+    requestAnimationFrame(() => panel.classList.remove("switching"));
+  }, 200);
+}
+function openLightbox(caseIdx, photoIdx, trigger) {
+  const c = DATA.cases[caseIdx];
+  lbIndex = photoIdx; lbTrigger = trigger || null;
+  const lb = $("#lightbox");
+  lb.hidden = false;
+  updateLightbox();
+  requestAnimationFrame(() => lb.classList.add("open"));
+  document.body.style.overflow = "hidden";
+  $("#lbClose").focus({ preventScroll: true });
+}
+function updateLightbox() {
+  const c = DATA.cases[activeCase], f = c.photos[lbIndex];
+  const img = $("#lbImg");
+  img.src = "assets/" + f;
+  img.alt = `${c.kr} 현장 사진 ${lbIndex + 1}`;
+  $("#lbCap").textContent = `${c.kr} · ${c.en} — ${lbIndex + 1} / ${c.photos.length}`;
+  $("#lbCount").textContent = `${lbIndex + 1} / ${c.photos.length}`;
+}
+function stepLightbox(d) {
+  const c = DATA.cases[activeCase];
+  lbIndex = (lbIndex + d + c.photos.length) % c.photos.length;
+  updateLightbox();
+}
+function closeLightbox() {
+  const lb = $("#lightbox");
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+  const finish = () => { lb.hidden = true; };
+  if (reduceMotion) finish(); else setTimeout(finish, 240);
+  if (lbTrigger && document.contains(lbTrigger)) lbTrigger.focus({ preventScroll: true });
+}
+(function lightbox() {
+  $("#lbClose").addEventListener("click", closeLightbox);
+  $("#lbPrev").addEventListener("click", () => stepLightbox(-1));
+  $("#lbNext").addEventListener("click", () => stepLightbox(1));
+  $("#lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    const lb = $("#lightbox");
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") stepLightbox(-1);
+    else if (e.key === "ArrowRight") stepLightbox(1);
+    else if (e.key === "Tab") { // simple focus trap
+      const f = [$("#lbClose"), $("#lbPrev"), $("#lbNext")];
+      e.preventDefault();
+      const cur = f.indexOf(document.activeElement);
+      f[(cur + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  // preload neighbours
+  $("#lbPrev").addEventListener("mouseenter", () => { const c = DATA.cases[activeCase]; new Image().src = "assets/" + c.photos[(lbIndex - 1 + c.photos.length) % c.photos.length]; });
+  $("#lbNext").addEventListener("mouseenter", () => { const c = DATA.cases[activeCase]; new Image().src = "assets/" + c.photos[(lbIndex + 1) % c.photos.length]; });
+})();
+
+(function casesInit() {
+  renderTabs();
+  renderCasePanel(0);
+  observeReveals();
+})();
+
+/* =========================================================
+   8) 핵심역량 — 3D 플립 카드
+   ========================================================= */
+function flipCardHTML(d) {
+  return `
+    <button class="flip-btn" type="button" aria-pressed="false" aria-label="${d.no} ${d.en} — 눌러서 세부 실행 항목 보기">
+      <div class="face face-front">
+        <div class="face-top">
+          <span class="face-num" aria-hidden="true">${d.no}</span>
+          <span class="face-ic" aria-hidden="true">${ICONS[d.icon]}</span>
+        </div>
+        <span class="face-tag">${d.group}</span>
+        <h4 class="face-title">${d.en}</h4>
+        <p class="face-line">${d.line}</p>
+        <span class="face-hint">${ICONS.refresh} 눌러서 자세히</span>
+      </div>
+      <div class="face face-back" aria-hidden="true">
+        <div class="back-head"><b>${d.no} · ${d.group}</b><span>${d.en}</span></div>
+        <ul class="back-list">${d.items.map(t => `<li>${t}</li>`).join("")}</ul>
+        <p class="back-sum">${d.summary}</p>
+      </div>
+    </button>`;
+}
+(function why() {
+  const sys = $("#whySystem"), ppl = $("#whyPeople");
+  DATA.why.forEach((d, i) => {
+    const el = document.createElement("div");
+    el.className = "flip";
+    el.dataset.color = d.color;
+    el.dataset.reveal = "";
+    el.style.setProperty("--d", i % 3);
+    el.innerHTML = flipCardHTML(d);
+    (d.group === "SYSTEM" ? sys : ppl).appendChild(el);
+    const btn = $(".flip-btn", el);
+    btn.addEventListener("click", () => {
+      const on = el.classList.toggle("is-flipped");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? `${d.no} ${d.en} — 눌러서 앞면으로 돌리기` : `${d.no} ${d.en} — 눌러서 세부 실행 항목 보기`);
+      $(".face-front", el).setAttribute("aria-hidden", on ? "true" : "false");
+      $(".face-back", el).setAttribute("aria-hidden", on ? "false" : "true");
+    });
+  });
+  if (!CONFIG.showStaffNames) $("#org").classList.add("hide-names");
+  observeReveals();
+})();
+
+/* =========================================================
+   9) 문의하기 — CONFIG 기반 칩
+   ========================================================= */
+(function contact() {
+  const wrap = $("#contactChips"), note = $("#contactNote");
+  const items = [
+    { key: "email",     label: "이메일",     icon: "mail",  href: v => "mailto:" + v },
+    { key: "phone",     label: "전화",       icon: "phone", href: v => "tel:" + v.replace(/[^\d+]/g, "") },
+    { key: "address",   label: "주소",       icon: "pin",   href: v => "https://map.naver.com/p/search/" + encodeURIComponent(v), external: true },
+    { key: "website",   label: "웹사이트",   icon: "web",   href: v => v, external: true },
+    { key: "instagram", label: "인스타그램", icon: "insta", href: v => v, external: true }
+  ];
+  let emptyCount = 0;
+  items.forEach(it => {
+    const v = (CONFIG[it.key] || "").trim();
+    if (v) {
+      const a = document.createElement("a");
+      a.className = "chip";
+      a.href = it.href(v);
+      if (it.external || it.key !== "email" && it.key !== "phone") { a.target = "_blank"; a.rel = "noopener"; }
+      a.innerHTML = `${ICONS[it.icon]}<em>${it.label}</em>${v}`;
+      wrap.appendChild(a);
+    } else {
+      emptyCount++;
+      const s = document.createElement("span");
+      s.className = "chip is-empty";
+      s.innerHTML = `${ICONS[it.icon]}<em>${it.label}</em><b>준비 중</b>`;
+      wrap.appendChild(s);
+    }
+  });
+  note.textContent = emptyCount === items.length
+    ? "연락처 정보는 준비 중입니다."
+    : (emptyCount ? "점선으로 표시된 항목은 준비 중입니다." : "");
+})();
+
+observeReveals();
+</script>
+</body>
+</html>
