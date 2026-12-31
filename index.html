@@ -209,32 +209,52 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 .org{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:30px 28px 28px;position:relative;overflow:hidden}
 .org::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--pink),var(--orange) 25%,var(--blue) 50%,var(--purple) 75%,var(--yellow))}
 .org-note{font-size:12.5px;color:var(--muted);margin-top:4px}
-.org-ceo{display:flex;align-items:center;justify-content:center;margin:20px 0 26px}
+.org-ceo{display:flex;align-items:center;justify-content:center;margin:20px 0 26px;position:relative}
+.org-ceo::after{content:"";position:absolute;left:50%;bottom:-13px;width:1px;height:13px;background:var(--line)}
 .ceo-card{display:flex;align-items:center;gap:12px;padding:12px 22px 12px 14px;border-radius:999px;background:var(--tint);border:1px solid var(--line)}
 .ceo-card b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.06em;font-weight:800}
 .ceo-card span{font-size:17px;font-weight:800;letter-spacing:-.02em}
 .ceo-card small{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;display:block;line-height:1.2}
-.org-teams{display:grid;grid-template-columns:1fr 1.9fr;gap:18px;position:relative}
-.org-teams::before{content:"";position:absolute;left:50%;top:-14px;height:14px;width:1px;background:var(--line)}
-.team{border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;background:var(--bg-alt)}
+.org-teams{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,2.3fr) minmax(0,.92fr);gap:16px;position:relative;align-items:stretch}
+.org-teams::before{content:"";position:absolute;left:calc((100% - 32px)*.111111);right:calc((100% - 32px)*.111111);top:-13px;height:1px;background:var(--line)}
+.team{border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;background:var(--bg-alt);min-width:0;position:relative}
+.team::before{content:"";position:absolute;left:50%;top:-13px;width:1px;height:13px;background:var(--line)}
 .team.team-design{background:linear-gradient(180deg,#F1F1F4,#FFFFFF 70%)}
 .team.team-marketing{background:linear-gradient(180deg,#F1F1F4,#FFFFFF 70%)}
 .team-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.02em;padding-bottom:12px;border-bottom:1px dashed var(--line);margin-bottom:12px}
 .team-h i{width:9px;height:9px;border-radius:50%}
 .team-design .team-h i{background:var(--pink)}
 .team-marketing .team-h i{background:var(--blue)}
+.team-mkt2 .team-h i{background:var(--purple)}
 .team-h small{margin-left:auto;font-weight:700;font-size:11.5px;color:var(--muted);letter-spacing:.06em}
 .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.team-design .members,.team-mkt2 .members{grid-template-columns:1fr}
+.team-mkt1 .members{grid-template-columns:repeat(3,minmax(0,1fr))}
 .member{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .member b{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
 .member span{font-size:11.5px;color:var(--muted);font-weight:600}
 .member.lead{border-color:#D4D4D8;background:#FAFAFB}
 .org.hide-names .member b{filter:blur(7px);user-select:none}
+@media (max-width:1180px){
+  .org-teams::before,.team::before{display:none}
+  .org-ceo::after{height:26px;bottom:-26px}
+  .org-teams{grid-template-columns:1fr 1fr}
+  .team-mkt1{grid-column:1/-1;grid-row:1}
+  .team-design{grid-column:1;grid-row:2}
+  .team-mkt2{grid-column:2;grid-row:2}
+  .team-design .members,.team-mkt2 .members{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team-mkt1 .members{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media (max-width:860px){
   .about-top{grid-template-columns:1fr;gap:26px}
   .biz-grid{grid-template-columns:1fr}
   .org-teams{grid-template-columns:1fr}
-  .members{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
+  .org-teams .team{grid-row:auto;grid-column:auto}
+  .org-teams .members,.team-design .members,.team-mkt2 .members{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .org-teams .team-mkt1 .members{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .org-teams .members,.org-teams .team-mkt1 .members{grid-template-columns:1fr}
 }
 
 /* ---------- partners ---------- */
@@ -675,7 +695,7 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
     <!-- 조직도 -->
     <div class="sub-head" data-reveal><h3>조직도</h3><span>MANPOWER</span></div>
     <div class="org" id="org" data-reveal>
-      <p class="org-note">CEO 1인 · Design Team 2인 · Marketing Team 8인 구성 (2026 회사소개서 기준)</p>
+      <p class="org-note">CEO 1인 · Design Team 2인 · Marketing Team (1) 6인 · Marketing Team (2) 2인 구성 (2026 회사소개서 기준)</p>
       <div class="org-ceo">
         <div class="ceo-card"><b>CEO</b><span>정영석 대표</span></div>
       </div>
@@ -687,16 +707,21 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
             <div class="member"><b>권아영</b><span>매니저 · Creative Director</span></div>
           </div>
         </div>
-        <div class="team team-marketing" style="--acc:var(--blue)">
-          <div class="team-h"><i></i>Marketing Team<small>8명</small></div>
+        <div class="team team-marketing team-mkt1" style="--acc:var(--blue)">
+          <div class="team-h"><i></i>Marketing Team (1)<small>6명</small></div>
           <div class="members">
             <div class="member lead"><b>전은진</b><span>과장 · Senior Account Executive</span></div>
-            <div class="member lead"><b>송선미</b><span>과장 · Senior Account Executive</span></div>
             <div class="member"><b>최성헌</b><span>매니저 · Account Executive</span></div>
             <div class="member"><b>김희재</b><span>매니저 · Account Executive</span></div>
             <div class="member"><b>고형빈</b><span>매니저 · Account Executive</span></div>
             <div class="member"><b>오현호</b><span>매니저 · Account Executive</span></div>
             <div class="member"><b>김태연</b><span>매니저 · Account Executive</span></div>
+          </div>
+        </div>
+        <div class="team team-marketing team-mkt2" style="--acc:var(--purple)">
+          <div class="team-h"><i></i>Marketing Team (2)<small>2명</small></div>
+          <div class="members">
+            <div class="member lead"><b>송선미</b><span>과장 · Senior Account Executive</span></div>
             <div class="member"><b>이자연</b><span>매니저 · Account Executive</span></div>
           </div>
         </div>
