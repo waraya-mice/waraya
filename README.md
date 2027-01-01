@@ -5,6 +5,7 @@
 
 - 브랜드 톤: 화이트(`#FFFFFF`)·뉴트럴 쿨그레이(`#F8F9FB`) 캔버스와 딥 차콜(`#18181B`) 타이포가 90%, **WARAYA 퍼즐 로고에서 직접 샘플링한 6색**은 포인트로만 10% 절제 사용
 - 포함 섹션: 히어로 → 회사소개(사업분야·조직도) → 파트너십 → 수행실적 대시보드 → 대표 수행실적 5개 탭 갤러리 → 핵심역량 6카드(3D 플립) → 문의하기 → 푸터
+- 추가 기능(v6): **회사소개서 PDF 다운로드**(히어로 CTA + 문의하기), **KR / EN 언어 전환**(헤더·모바일 메뉴 토글, 선택 언어 `localStorage` 저장), **연락처 원클릭 복사 + 하단 토스트**
 
 ---
 
@@ -20,6 +21,7 @@ waraya-site/
     ├── apple-touch-icon.png   홈 화면 아이콘 (로고 앞 글자 WA)
     ├── og-cover.jpg           링크 공유 미리보기 이미지 1200×630
     ├── cta-collage.jpg        문의하기 섹션 배경 콜라주 (PDF 13p 콜라주 타일에서 문구를 제외하고 재구성)
+    ├── WARAYA_Company_Profile_2026_KR.pdf   2026 회사소개서(최종합본) 14페이지 · 8.9MB — 다운로드 버튼이 연결됨
     ├── partner-01 … 12-*.png  파트너사 로고 12개 (PDF 4p)
     └── case-{medical|corporate|scientific|public|webinar}-1…6.jpg
                                대표 수행실적 사진 30장 (PDF 6~10p, 분류별 6장)
@@ -27,7 +29,7 @@ waraya-site/
 
 - 모든 경로는 `assets/...` **상대경로**라 `https://아이디.github.io/저장소이름/` 같은 하위 주소에서도 깨지지 않습니다.
 - 외부 폰트·스크립트·이미지를 불러오지 않습니다. 인터넷 없이 `index.html`을 더블클릭해도 그대로 보입니다.
-- 전체 용량은 약 5.6MB입니다(사진 30장 + 로고 + 아이콘).
+- 전체 용량은 약 14.5MB입니다(사진 30장 + 로고 + 아이콘 약 5.6MB + 회사소개서 PDF 8.9MB).
 
 ---
 
@@ -101,6 +103,8 @@ const CONFIG = {
 
 - 값을 바꾸려면 `CONFIG`의 큰따옴표 안 문자열만 고치면 됩니다. 값이 비어 있으면 그 칩은 표시되지 않습니다.
 - 주소는 지도 검색어로 쓰이는 일반 주소 문자열을 그대로 넣습니다.
+- `addressEn` — EN 모드에서 칩에 표시되고 복사되는 영문 주소입니다. 네이버 지도 검색 링크는 언어와 관계없이 한국어 `address`를 사용합니다.
+- 각 칩 오른쪽의 **`복사` / `Copy`** 버튼을 누르면 해당 값(이메일·연락처·주소)이 클립보드에 복사되고 화면 하단 중앙에 토스트가 2.2초간 표시됩니다. (`navigator.clipboard.writeText` 실패 시 `textarea` + `execCommand('copy')` 폴백)
 
 ---
 
@@ -132,6 +136,9 @@ const CONFIG = {
 | 핵심역량 6카드(앞면 한 줄·뒷면 3항목·요약) | `DATA.why` (`line`=앞면 한 줄, `items`=뒷면 3줄, `summary`=요약 문구) |
 | 색상 | `<style>` 맨 위 `:root` 변수 (`--pink`, `--orange`, `--blue`, `--purple`, `--yellow`, `--gray`) |
 | 회사소개 문구·사업분야·조직도 | `index.html`의 `<!-- ============ ABOUT ============ -->` 아래 정적 HTML |
+| 영문 문구(정적 섹션) | `<script>`의 `I18N.en` — HTML의 `data-i18n` / `data-i18n-html` / `data-i18n-attr` 속성이 이 값을 씁니다 |
+| 영문 데이터(차트·표·사례·플립카드·파트너) | `DATA`의 `nameEn`, `unitEn`, `labelEn`, `noteEn`, `tabEn`, `overviewEn`, `scopeEn`, `venueEn`, `lineEn`, `itemsEn`, `summaryEn` |
+| 회사소개서 PDF 파일·표시 용량 | `assets/WARAYA_Company_Profile_2026_KR.pdf`, 히어로 버튼·문의하기 링크의 `8.9MB` 문구 (한글·영문 문구는 `I18N`의 `heroPdf`·`contactPdf`) |
 
 > 차트·표·합계는 `DATA`에서 자동 계산됩니다. `DATA.types` 합계를 바꾸면 도넛·표 합계도 함께 바뀝니다.
 
@@ -186,18 +193,31 @@ const CONFIG = {
 - **수행실적**: KPI 카운트업(219·93·13,029·1,663·64), 연도별 막대 성장 애니메이션, 도넛 드로잉 + 호버 시 중앙 라벨 변경, 반응형 표(모바일 가로 스크롤·첫 열 고정)
 - **대표 수행실적**: 5개 탭(슬라이딩 pill + 패널 페이드), 사진 호버 줌, 라이트박스(←/→ 이동, Esc 닫기, 배경 클릭 닫기, 포커스 트랩)
 - **핵심역량**: 6장 3D 플립 카드 — 클릭·탭·Enter/Space로 회전, `aria-pressed` 반영
+- **회사소개서 PDF**: 히어로 CTA의 아웃라인 버튼 `회사소개서 PDF 8.9MB`와 문의하기 패널의 `2026 회사소개서 PDF 다운로드 (8.9MB)` 링크 — 둘 다 `href="assets/WARAYA_Company_Profile_2026_KR.pdf"` · `download="WARAYA_2026_회사소개서.pdf"` (EN 모드에서는 `Company Profile (PDF)` / `Download Company Profile (PDF, 8.9MB)`, `download="WARAYA_Company_Profile_2026_KR.pdf"`)
+- **KR / EN 언어 전환**: 헤더 우측·모바일 메뉴의 `KR | EN` 세그먼트 토글. `<html lang>`·`document.title`·메타·헤더·히어로·About·조직도·파트너·수행실적(차트/도넛/표)·대표실적(탭/패널/라이트박스)·핵심역량(플립 카드 앞·뒷면)·문의하기(칩/주소/토스트)·푸터·aria-label까지 전 영역이 전환됩니다. 선택 언어는 `localStorage`(`waraya-lang`)에 저장되고 기본값은 `ko`
+- **연락처 원클릭 복사**: `#contact`의 3개 칩 오른쪽 `복사`/`Copy` 버튼 → 클립보드 복사 + 하단 중앙 딥 차콜 토스트(`이메일을 복사했어요 · waraya@waraya.co.kr` / `Copied email · …`) 2.2초 표시
 - **공통**: `IntersectionObserver` 스태거드 등장, `prefers-reduced-motion: reduce` 대응(모션 최소화·숫자 즉시 표기)
-- **접근성**: 시맨틱 헤딩 구조, 탭 `role=tablist/tab`, 라이트박스 `role=dialog aria-modal`, 키보드 포커스 링
+- **접근성**: 시맨틱 헤딩 구조, 탭 `role=tablist/tab`, 라이트박스 `role=dialog aria-modal`, 키보드 포커스 링, 언어 토글 `aria-pressed`, 토스트 `role=status aria-live=polite`
 
 ---
 
 ## 10. 검수 결과 (Playwright, Chromium)
 
+**v2 (초기 구축)**
 - 콘솔 에러 0 · 경고 0 · `pageerror` 0 · 실패 요청 0
 - 깨진 이미지 0 (스크롤 후 lazy 이미지 포함), 가로 스크롤 0 (1440px · 390px)
 - 탭 전환 시 사진 6장 정상 로드, 라이트박스 열기/이동/닫기 정상, 플립 카드 클릭·Enter 토글 정상, 6개 섹션 스크롤 스파이 정상
 - `CONFIG`에 값을 채운 상태(연락처 버튼 5개 생성 + 실명 숨김 클래스) 별도 확인
 - 캡처: `work/waraya-site-preview/` — `desktop_hero_v2.png`, `desktop_stats_v2.png`, `desktop_cases_v2.png`, `desktop_flipped_v2.png`, `mobile_hero_v2.png`, `desktop_full.png` 외 (톤다운 이전 원본은 `index.before-tonedown.html`)
+
+**v6 (PDF · KR/EN · 복사 기능 추가 — `work/waraya-site-preview/v6_check.py`, `v6_report.json`)**
+- 콘솔 에러·경고 0 · `pageerror` 0 · 실패 요청 0 · HTTP 4xx/5xx 0
+- 깨진 이미지 0(라이트박스 빈 `<img>` 제외) · 가로 스크롤 0 — 1440·1280·1180·1100·1081·1080·900·768·640·390·360px, KR·EN 양쪽
+- 로컬 PDF `GET assets/WARAYA_Company_Profile_2026_KR.pdf` → HTTP 200 · Content-Length 9,266,342 · `%PDF-` 확인, 히어로·문의하기 버튼 `href`/`download` 확인
+- EN 전환 시 화면 텍스트(`body.innerText`)·`aria-label`·`alt`·`title`에 한글 잔존 0건 — KR 복귀 시 원래 한국어 문구 그대로 복원
+- 복사 3종(이메일·연락처·주소) 클립보드 값 일치, 토스트 문구·`show` 클래스·2.2초 후 숨김 확인 (KR 주소 = 한국어 주소, EN 주소 = 영문 주소)
+- 탭 전환·라이트박스(EN 캡션/aria)·플립 카드(EN 앞·뒷면/aria)·`localStorage` 새로고침 유지 확인
+- 캡처: `work/waraya-site-preview/` — `v6_desktop_hero_kr.png`, `v6_desktop_hero_en.png`, `v6_desktop_contact_toast.png`, `v6_desktop_why_en.png`, `v6_mobile_hero_en.png` (패치 이전 원본은 `index.before-v6.html`)
 
 ---
 

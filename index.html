@@ -87,7 +87,8 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 10px)}
 .m-nav a i{width:5px;height:5px;border-radius:50%;background:#A1A1AA;flex-shrink:0}
 @media (max-width:1080px){
   .nav,.hdr-cta{display:none}
-  .burger{display:flex}
+  .burger{display:flex;margin-left:8px}
+  .hdr > .lang{margin-left:auto}
   .m-nav{display:block}
 }
 
@@ -493,11 +494,17 @@ table.stats-table{width:100%;min-width:600px;border-collapse:collapse;font-size:
 .contact-sign{margin-top:22px;display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.28em;color:rgba(255,255,255,.72)}
 .contact-sign i{display:inline-block;width:6px;height:6px;border-radius:50%}
 .contact-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:38px;max-width:900px}
-.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;font-weight:700;color:#fff;max-width:100%;word-break:keep-all;transition:background .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
-a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+.chip-unit{display:inline-flex;align-items:stretch;max-width:100%;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;transition:background .25s var(--ease),border-color .25s var(--ease)}
+.chip-unit:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.34)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 16px 12px 18px;font-size:14px;font-weight:700;color:#fff;min-width:0;word-break:keep-all;transition:background .25s var(--ease)}
+a.chip:hover{background:rgba(255,255,255,.12)}
 .chip svg{width:17px;height:17px;opacity:.9;flex-shrink:0}
 .chip em{font-style:normal;font-weight:700;color:rgba(255,255,255,.72);font-size:12.5px;white-space:nowrap}
-@media (max-width:620px){.contact-chips{gap:8px}.chip{padding:10px 14px;font-size:13px}}
+.chip-copy{display:inline-flex;align-items:center;gap:5px;padding:0 16px 0 12px;border-left:1px solid rgba(255,255,255,.24);font-size:12.5px;font-weight:800;color:rgba(255,255,255,.92);white-space:nowrap;letter-spacing:.01em;transition:background .25s var(--ease),color .25s var(--ease)}
+.chip-copy:hover{background:rgba(255,255,255,.2);color:#fff}
+.chip-copy:active{background:rgba(255,255,255,.3)}
+.chip-copy svg{width:14px;height:14px;opacity:.9;flex-shrink:0}
+@media (max-width:620px){.contact-chips{gap:8px}.chip{padding:10px 10px 10px 14px;font-size:13px;gap:8px}.chip-copy{padding:0 12px 0 9px;font-size:12px;gap:4px}}
 
 /* ---------- footer ---------- */
 .site-footer{margin-top:clamp(56px,7vw,96px);background:#18181B;color:rgba(255,255,255,.72);position:relative}
@@ -515,6 +522,37 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
   .footer-inner{grid-template-columns:1fr 1fr;gap:24px}
   .f-top-col{grid-column:span 2}
 }
+
+/* ---------- company profile PDF ---------- */
+.btn-pdf small{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--muted);margin-left:1px}
+.pdf-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:11px 20px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-.01em;transition:background .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
+.pdf-link:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.pdf-link svg{width:16px;height:16px;flex-shrink:0}
+
+/* ---------- language toggle ---------- */
+.lang{display:inline-flex;align-items:center;gap:2px;margin-left:8px;padding:3px;border-radius:999px;background:#fff;border:1px solid var(--line);flex-shrink:0}
+.lang-btn{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.05em;line-height:1.25;color:var(--muted);transition:background .25s var(--ease),color .25s var(--ease)}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang-btn[aria-pressed="true"]:hover{color:#fff}
+.lang-mobile{margin:14px 0 4px 4px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:30px;z-index:200;display:flex;align-items:center;gap:9px;width:max-content;max-width:min(92vw,560px);padding:12px 20px 12px 15px;border-radius:16px;background:#18181B;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.45;text-align:left;box-shadow:0 20px 44px -18px rgba(24,24,27,.55),0 2px 8px rgba(24,24,27,.18);opacity:0;transform:translate(-50%,14px) scale(.98);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast-ic{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.16);flex-shrink:0}
+.toast-ic svg{width:12px;height:12px}
+#toastMsg{min-width:0;word-break:break-word}
+@media (max-width:640px){.toast{bottom:18px;font-size:13px;padding:11px 16px 11px 13px}}
+
+/* ---------- English typography tweaks ---------- */
+html[lang="en"] .hero h1{letter-spacing:-.035em}
+html[lang="en"] .sec-title,html[lang="en"] .contact-title{letter-spacing:-.03em}
+html[lang="en"] .about-quote{letter-spacing:-.02em}
+html[lang="en"] .face-title{letter-spacing:-.015em}
+.chart-title .ct-main{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+html[lang="en"] .kpi-num small{margin-left:5px}
+html[lang="en"] .hero-kpis{gap:12px 20px}
 
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){
@@ -535,37 +573,45 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="siteHeader">
   <div class="wrap hdr">
-    <a class="brand" href="#top" aria-label="(주)와라야 홈으로">
-      <img src="assets/logo-waraya.png" alt="WARAYA pairplay 로고" width="940" height="312">
+    <a class="brand" href="#top" aria-label="(주)와라야 홈으로" data-i18n-attr="aria-label:brandAria">
+      <img src="assets/logo-waraya.png" alt="WARAYA pairplay 로고" width="940" height="312" data-i18n-attr="alt:brandLogoAlt">
     </a>
-    <nav class="nav" aria-label="주요 섹션">
-      <a class="nav-link" href="#about" data-spy="about" style="--acc:var(--pink);--acc-ink:var(--pink-ink)">회사소개</a>
-      <a class="nav-link" href="#partners" data-spy="partners" style="--acc:var(--orange);--acc-ink:var(--orange-ink)">파트너십</a>
-      <a class="nav-link" href="#stats" data-spy="stats" style="--acc:var(--blue);--acc-ink:var(--blue-ink)">수행실적</a>
-      <a class="nav-link" href="#cases" data-spy="cases" style="--acc:var(--purple);--acc-ink:var(--purple-ink)">대표실적</a>
-      <a class="nav-link" href="#why" data-spy="why" style="--acc:var(--yellow);--acc-ink:var(--yellow-ink)">핵심역량</a>
+    <nav class="nav" aria-label="주요 섹션" data-i18n-attr="aria-label:navAria">
+      <a class="nav-link" href="#about" data-spy="about" style="--acc:var(--pink);--acc-ink:var(--pink-ink)" data-i18n="navAbout">회사소개</a>
+      <a class="nav-link" href="#partners" data-spy="partners" style="--acc:var(--orange);--acc-ink:var(--orange-ink)" data-i18n="navPartners">파트너십</a>
+      <a class="nav-link" href="#stats" data-spy="stats" style="--acc:var(--blue);--acc-ink:var(--blue-ink)" data-i18n="navStats">수행실적</a>
+      <a class="nav-link" href="#cases" data-spy="cases" style="--acc:var(--purple);--acc-ink:var(--purple-ink)" data-i18n="navCases">대표실적</a>
+      <a class="nav-link" href="#why" data-spy="why" style="--acc:var(--yellow);--acc-ink:var(--yellow-ink)" data-i18n="navWhy">핵심역량</a>
     </nav>
-    <a class="hdr-cta" href="#contact" data-spy="contact">문의하기
+    <a class="hdr-cta" href="#contact" data-spy="contact"><span data-i18n="navContact">문의하기</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
+    <div class="lang" role="group" aria-label="언어 선택" data-i18n-attr="aria-label:langAria">
+      <button class="lang-btn" type="button" data-lang="ko" aria-pressed="true" lang="ko">KR</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="progress" id="progress"></div>
 </header>
-<nav class="m-nav" id="mnav" aria-label="모바일 메뉴">
-  <a href="#about" style="--acc:var(--pink)"><i></i>회사소개</a>
-  <a href="#partners" style="--acc:var(--orange)"><i></i>파트너십</a>
-  <a href="#stats" style="--acc:var(--blue)"><i></i>수행실적</a>
-  <a href="#cases" style="--acc:var(--purple)"><i></i>대표실적</a>
-  <a href="#why" style="--acc:var(--yellow)"><i></i>핵심역량</a>
-  <a href="#contact" style="--acc:var(--gray)"><i></i>문의하기</a>
+<nav class="m-nav" id="mnav" aria-label="모바일 메뉴" data-i18n-attr="aria-label:mnavAria">
+  <a href="#about" style="--acc:var(--pink)"><i></i><span data-i18n="navAbout">회사소개</span></a>
+  <a href="#partners" style="--acc:var(--orange)"><i></i><span data-i18n="navPartners">파트너십</span></a>
+  <a href="#stats" style="--acc:var(--blue)"><i></i><span data-i18n="navStats">수행실적</span></a>
+  <a href="#cases" style="--acc:var(--purple)"><i></i><span data-i18n="navCases">대표실적</span></a>
+  <a href="#why" style="--acc:var(--yellow)"><i></i><span data-i18n="navWhy">핵심역량</span></a>
+  <a href="#contact" style="--acc:var(--gray)"><i></i><span data-i18n="navContact">문의하기</span></a>
+  <div class="lang lang-mobile" role="group" aria-label="언어 선택" data-i18n-attr="aria-label:langAria">
+    <button class="lang-btn" type="button" data-lang="ko" aria-pressed="true" lang="ko">KR</button>
+    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+  </div>
 </nav>
 
 <!-- ============ HERO ============ -->
 <main id="top">
-<section class="hero" aria-label="와라야 소개">
+<section class="hero" aria-label="와라야 소개" data-i18n-attr="aria-label:heroAria">
   <div class="hero-inner">
     <div class="stripe" aria-hidden="true">
       <i style="background:var(--pink);--i:0"></i>
@@ -581,21 +627,25 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
       <div class="hero-copy">
         <span class="hero-eyebrow" data-reveal>
           <span class="dots" aria-hidden="true"><i style="background:var(--pink)"></i><i style="background:var(--orange)"></i><i style="background:var(--blue)"></i><i style="background:var(--purple)"></i><i style="background:var(--yellow)"></i></span>
-          MICE 전문 에이전시 · SINCE 2018
+          <span data-i18n="heroEyebrow">MICE 전문 에이전시 · SINCE 2018</span>
         </span>
-        <h1 data-reveal style="--d:1">사람과 브랜드,<br>그리고 경험을 잇는<br><span class="grad">MICE 전문 에이전시</span></h1>
-        <p class="hero-lead" data-reveal style="--d:2">와라야는 <b>PairPlay</b> 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시입니다. 2018년 4월 11일 설립 이후, 4년간 219건의 운영행사를 이어 왔습니다.</p>
+        <h1 data-reveal style="--d:1" data-i18n-html="heroTitle">사람과 브랜드,<br>그리고 경험을 잇는<br><span class="grad">MICE 전문 에이전시</span></h1>
+        <p class="hero-lead" data-reveal style="--d:2" data-i18n-html="heroLead">와라야는 <b>PairPlay</b> 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시입니다. 2018년 4월 11일 설립 이후, 4년간 219건의 운영행사를 이어 왔습니다.</p>
         <div class="hero-cta" data-reveal style="--d:3">
-          <a class="btn btn-primary" href="#about">회사소개 보기
+          <a class="btn btn-primary" href="#about"><span data-i18n="heroCtaAbout">회사소개 보기</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#stats">수행실적 살펴보기</a>
+          <a class="btn btn-ghost" href="#stats" data-i18n="heroCtaStats">수행실적 살펴보기</a>
+          <a class="btn btn-ghost btn-pdf" id="heroPdf" href="assets/WARAYA_Company_Profile_2026_KR.pdf" download="WARAYA_2026_회사소개서.pdf" data-download-ko="WARAYA_2026_회사소개서.pdf" data-download-en="WARAYA_Company_Profile_2026_KR.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+            <span data-i18n="heroPdf">회사소개서 PDF</span><small>8.9MB</small>
+          </a>
         </div>
         <div class="hero-kpis" data-reveal style="--d:4">
-          <div class="hero-kpi"><b>219건</b><span>4년 운영행사</span></div>
-          <div class="hero-kpi"><b>13,029명</b><span>누적 참석자</span></div>
-          <div class="hero-kpi"><b>1,663명</b><span>최대 운영 규모</span></div>
-          <div class="hero-kpi"><b>64개국</b><span>국제행사 경험</span></div>
+          <div class="hero-kpi"><b data-i18n="hk1v">219건</b><span data-i18n="hk1l">4년 운영행사</span></div>
+          <div class="hero-kpi"><b data-i18n="hk2v">13,029명</b><span data-i18n="hk2l">누적 참석자</span></div>
+          <div class="hero-kpi"><b data-i18n="hk3v">1,663명</b><span data-i18n="hk3l">최대 운영 규모</span></div>
+          <div class="hero-kpi"><b data-i18n="hk4v">64개국</b><span data-i18n="hk4l">국제행사 경험</span></div>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -614,7 +664,7 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
         </figure>
       </div>
     </div>
-    <a class="hero-scroll" href="#about" aria-label="아래로 스크롤">
+    <a class="hero-scroll" href="#about" aria-label="아래로 스크롤" data-i18n-attr="aria-label:scrollAria">
       <span>SCROLL</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
     </a>
@@ -634,39 +684,39 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
   <div class="sec-tint" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">About · 회사소개</span>
-      <h2 class="sec-title">PairPlay — 사람과 브랜드,<br>그리고 경험을 연결합니다.</h2>
+      <span class="eyebrow" data-i18n="aboutEyebrow">About · 회사소개</span>
+      <h2 class="sec-title" data-i18n-html="aboutTitle">PairPlay — 사람과 브랜드,<br>그리고 경험을 연결합니다.</h2>
     </div>
     <div class="about-top">
       <div data-reveal>
-        <p class="about-quote">“와라야는 <em>PairPlay</em> 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 <em>MICE 전문 에이전시</em>입니다.”</p>
-        <p class="about-text">행사 기획부터 현장 운영, 제작물과 영상까지. 와라야는 하나의 행사가 하나의 팀처럼 움직이도록 설계하고 운영합니다.</p>
+        <p class="about-quote" data-i18n-html="aboutQuote">“와라야는 <em>PairPlay</em> 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 <em>MICE 전문 에이전시</em>입니다.”</p>
+        <p class="about-text" data-i18n="aboutText">행사 기획부터 현장 운영, 제작물과 영상까지. 와라야는 하나의 행사가 하나의 팀처럼 움직이도록 설계하고 운영합니다.</p>
       </div>
       <dl class="about-facts" data-reveal style="--d:1">
         <div class="fact">
           <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.8v3.6M16 2.8v3.6"/></svg></span>
-          <div><dt>설립연도</dt><dd>2018년 4월 11일</dd></div>
+          <div><dt data-i18n="factFoundedLabel">설립연도</dt><dd data-i18n="factFoundedValue">2018년 4월 11일</dd></div>
         </div>
         <div class="fact">
           <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.4 3.2-5.4 6.5-5.4s5.9 2 6.5 5.4"/><circle cx="17.2" cy="9.2" r="2.6"/><path d="M16.4 14.9c2.7.2 4.6 1.9 5.1 4.6"/></svg></span>
-          <div><dt>인력구성</dt><dd>마케팅팀 · 국제회의팀 · 디자인팀 · 재경/관리팀</dd></div>
+          <div><dt data-i18n="factTeamLabel">인력구성</dt><dd data-i18n="factTeamValue">마케팅팀 · 국제회의팀 · 디자인팀 · 재경/관리팀</dd></div>
         </div>
         <div class="fact">
           <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3z"/></svg></span>
-          <div><dt>슬로건</dt><dd>PairPlay <small>— 사람과 브랜드, 경험을 페어링하다</small></dd></div>
+          <div><dt data-i18n="factSloganLabel">슬로건</dt><dd data-i18n-html="factSloganValue">PairPlay <small>— 사람과 브랜드, 경험을 페어링하다</small></dd></div>
         </div>
       </dl>
     </div>
 
     <!-- 사업분야 -->
-    <div class="sub-head" data-reveal><h3>사업분야</h3><span>BUSINESS AREA</span></div>
+    <div class="sub-head" data-reveal><h3 data-i18n="bizHead">사업분야</h3><span>BUSINESS AREA</span></div>
     <div class="biz-grid">
       <article class="biz" data-reveal>
         <span class="biz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9.5l8-5 8 5V20"/><path d="M9 20v-6h6v6M3 20h18"/></svg></span>
-        <h4><span>MICE</span>행사 대행 · 회의 기획/실행</h4>
+        <h4 data-i18n-html="biz1Title"><span>MICE</span>행사 대행 · 회의 기획/실행</h4>
         <ul>
-          <li>행사 대행</li>
-          <li>회의 기획 / 실행 — 메디컬 · 이벤트 · 기업내부 · 국제회의 등</li>
+          <li data-i18n="biz1li1">행사 대행</li>
+          <li data-i18n="biz1li2">회의 기획 / 실행 — 메디컬 · 이벤트 · 기업내부 · 국제회의 등</li>
         </ul>
       </article>
       <article class="biz" data-reveal style="--d:1">
@@ -674,52 +724,52 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
         <h4><span>DESIGN</span>Creative Design</h4>
         <ul>
           <li>Creative design</li>
-          <li>광고 홍보 design</li>
-          <li>CI / BI 개발</li>
+          <li data-i18n="biz2li2">광고 홍보 design</li>
+          <li data-i18n="biz2li3">CI / BI 개발</li>
           <li>Gift &amp; pop design</li>
         </ul>
       </article>
       <article class="biz" data-reveal style="--d:2">
         <span class="biz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="13.5" height="11" rx="2.5"/><path d="M16 10.5l5.5-3v9l-5.5-3z"/></svg></span>
-        <h4><span>PHOTO / MOVIE</span>영상 촬영 · 제작</h4>
+        <h4 data-i18n-html="biz3Title"><span>PHOTO / MOVIE</span>영상 촬영 · 제작</h4>
         <ul>
-          <li>영상 촬영</li>
-          <li>영상 제작 / 편집</li>
+          <li data-i18n="biz3li1">영상 촬영</li>
+          <li data-i18n="biz3li2">영상 제작 / 편집</li>
         </ul>
       </article>
     </div>
 
     <!-- 조직도 -->
-    <div class="sub-head" data-reveal><h3>조직도</h3><span>MANPOWER</span></div>
+    <div class="sub-head" data-reveal><h3 data-i18n="orgHead">조직도</h3><span>MANPOWER</span></div>
     <div class="org" id="org" data-reveal>
-      <p class="org-note">CEO 1인 · Design Team 2인 · Marketing Team (1) 6인 · Marketing Team (2) 2인 구성 (2026 회사소개서 기준)</p>
+      <p class="org-note" data-i18n="orgNote">CEO 1인 · Design Team 2인 · Marketing Team (1) 6인 · Marketing Team (2) 2인 구성 (2026 회사소개서 기준)</p>
       <div class="org-ceo">
-        <div class="ceo-card"><b>CEO</b><span>정영석 대표</span></div>
+        <div class="ceo-card"><b>CEO</b><span data-i18n="ceoName">정영석 대표</span></div>
       </div>
       <div class="org-teams">
         <div class="team team-design">
-          <div class="team-h"><i></i>Design Team<small>2명</small></div>
+          <div class="team-h"><i></i>Design Team<small data-i18n="teamMembers2">2명</small></div>
           <div class="members">
-            <div class="member lead"><b>정성남</b><span>실장 · Creative Director</span></div>
-            <div class="member"><b>권아영</b><span>매니저 · Creative Director</span></div>
+            <div class="member lead"><b data-i18n="orgName1">정성남</b><span data-i18n="roleHeadCD">실장 · Creative Director</span></div>
+            <div class="member"><b data-i18n="orgName2">권아영</b><span data-i18n="roleMgrCD">매니저 · Creative Director</span></div>
           </div>
         </div>
         <div class="team team-marketing team-mkt1" style="--acc:var(--blue)">
-          <div class="team-h"><i></i>Marketing Team (1)<small>6명</small></div>
+          <div class="team-h"><i></i>Marketing Team (1)<small data-i18n="teamMembers6">6명</small></div>
           <div class="members">
-            <div class="member lead"><b>전은진</b><span>과장 · Senior Account Executive</span></div>
-            <div class="member"><b>최성헌</b><span>매니저 · Account Executive</span></div>
-            <div class="member"><b>김희재</b><span>매니저 · Account Executive</span></div>
-            <div class="member"><b>고형빈</b><span>매니저 · Account Executive</span></div>
-            <div class="member"><b>오현호</b><span>매니저 · Account Executive</span></div>
-            <div class="member"><b>김태연</b><span>매니저 · Account Executive</span></div>
+            <div class="member lead"><b data-i18n="orgName3">전은진</b><span data-i18n="roleSrSAE">과장 · Senior Account Executive</span></div>
+            <div class="member"><b data-i18n="orgName4">최성헌</b><span data-i18n="roleMgrAE">매니저 · Account Executive</span></div>
+            <div class="member"><b data-i18n="orgName5">김희재</b><span data-i18n="roleMgrAE">매니저 · Account Executive</span></div>
+            <div class="member"><b data-i18n="orgName6">고형빈</b><span data-i18n="roleMgrAE">매니저 · Account Executive</span></div>
+            <div class="member"><b data-i18n="orgName7">오현호</b><span data-i18n="roleMgrAE">매니저 · Account Executive</span></div>
+            <div class="member"><b data-i18n="orgName8">김태연</b><span data-i18n="roleMgrAE">매니저 · Account Executive</span></div>
           </div>
         </div>
         <div class="team team-marketing team-mkt2" style="--acc:var(--purple)">
-          <div class="team-h"><i></i>Marketing Team (2)<small>2명</small></div>
+          <div class="team-h"><i></i>Marketing Team (2)<small data-i18n="teamMembers2">2명</small></div>
           <div class="members">
-            <div class="member lead"><b>송선미</b><span>과장 · Senior Account Executive</span></div>
-            <div class="member"><b>이자연</b><span>매니저 · Account Executive</span></div>
+            <div class="member lead"><b data-i18n="orgName9">송선미</b><span data-i18n="roleSrSAE">과장 · Senior Account Executive</span></div>
+            <div class="member"><b data-i18n="orgName10">이자연</b><span data-i18n="roleMgrAE">매니저 · Account Executive</span></div>
           </div>
         </div>
       </div>
@@ -732,9 +782,9 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
   <div class="sec-tint" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">Partners · 파트너십</span>
-      <h2 class="sec-title">함께해 온 파트너</h2>
-      <p class="sec-lead">제약·의료, 학술, 공공 분야의 파트너와 함께해 왔습니다.</p>
+      <span class="eyebrow" data-i18n="partnersEyebrow">Partners · 파트너십</span>
+      <h2 class="sec-title" data-i18n="partnersTitle">함께해 온 파트너</h2>
+      <p class="sec-lead" data-i18n="partnersLead">제약·의료, 학술, 공공 분야의 파트너와 함께해 왔습니다.</p>
     </div>
     <div class="partner-grid" id="partnerGrid"></div>
   </div>
@@ -744,29 +794,29 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
 <section class="sec" id="stats">
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">Track Record · 수행실적</span>
-      <h2 class="sec-title">숫자로 보는 와라야</h2>
-      <p class="sec-lead">2023년부터 2026년까지, 4년간의 운영행사 실적입니다. 차트와 표에 마우스를 올리면 자세한 수치를 볼 수 있습니다.</p>
+      <span class="eyebrow" data-i18n="statsEyebrow">Track Record · 수행실적</span>
+      <h2 class="sec-title" data-i18n="statsTitle">숫자로 보는 와라야</h2>
+      <p class="sec-lead" data-i18n="statsLead">2023년부터 2026년까지, 4년간의 운영행사 실적입니다. 차트와 표에 마우스를 올리면 자세한 수치를 볼 수 있습니다.</p>
     </div>
 
     <div class="kpis" id="kpis"></div>
 
     <div class="charts" data-reveal>
       <div class="chart" id="barChart">
-        <div class="chart-title">연도별 운영행사 <span>단위: 건</span></div>
-        <p class="chart-sub">2023년 39건 → 2025년 73건</p>
+        <div class="chart-title"><span class="ct-main" data-i18n="barTitle">연도별 운영행사</span><span data-i18n="unitEvents">단위: 건</span></div>
+        <p class="chart-sub" data-i18n="barSub">2023년 39건 → 2025년 73건</p>
         <div class="bars-area">
           <div class="bars-grid" aria-hidden="true"></div>
           <div class="bars-y" aria-hidden="true"><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div>
-          <div class="bars" id="bars" role="img" aria-label="연도별 운영행사: 2023년 39건, 2024년 50건, 2025년 73건, 2026년 57건"></div>
+          <div class="bars" id="bars" role="img" aria-label="연도별 운영행사: 2023년 39건, 2024년 50건, 2025년 73건, 2026년 57건" data-i18n-attr="aria-label:barAria"></div>
         </div>
       </div>
       <div class="chart" id="donutChart">
-        <div class="chart-title">유형별 운영행사 <span>총 219건</span></div>
-        <p class="chart-sub">숙박형 행사가 93건(42.5%)으로 가장 많습니다.</p>
+        <div class="chart-title"><span class="ct-main" data-i18n="donutTitle">유형별 운영행사</span><span data-i18n="donutTotalBadge">총 219건</span></div>
+        <p class="chart-sub" data-i18n="donutSub">숙박형 행사가 93건(42.5%)으로 가장 많습니다.</p>
         <div class="donut-wrap">
           <div class="donut-box" id="donutBox">
-            <svg viewBox="0 0 200 200" id="donutSvg" role="img" aria-label="유형별 운영행사 비중 도넛 차트"></svg>
+            <svg viewBox="0 0 200 200" id="donutSvg" role="img" aria-label="유형별 운영행사 비중 도넛 차트" data-i18n-attr="aria-label:donutAria"></svg>
             <div class="donut-center"><strong id="donutNum">219</strong><span id="donutLabel">총 운영행사</span></div>
           </div>
           <ul class="legend" id="legend"></ul>
@@ -775,13 +825,13 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
     </div>
 
     <div class="table-card" data-reveal>
-      <div class="table-head"><h4>연도별 · 유형별 수행실적</h4><span>단위: 건</span></div>
+      <div class="table-head"><h4 data-i18n="tableTitle">연도별 · 유형별 수행실적</h4><span data-i18n="unitEvents">단위: 건</span></div>
       <div class="table-scroll">
         <table class="stats-table" id="statsTable">
-          <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">2023년부터 2026년까지 유형별 운영행사 수</caption>
+          <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-i18n="tableCaption">2023년부터 2026년까지 유형별 운영행사 수</caption>
         </table>
       </div>
-      <p class="table-foot">2023–2026년 운영행사 기준. 숙박형 행사 비중은 <b>93 / 219 = 42.5%</b>이며, 유형별 합계 219건은 연도별 합계(39 + 50 + 73 + 57)와 일치합니다.</p>
+      <p class="table-foot" data-i18n-html="tableFoot">2023–2026년 운영행사 기준. 숙박형 행사 비중은 <b>93 / 219 = 42.5%</b>이며, 유형별 합계 219건은 연도별 합계(39 + 50 + 73 + 57)와 일치합니다.</p>
     </div>
   </div>
 </section>
@@ -791,11 +841,11 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
   <div class="sec-tint" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">Featured Cases · 대표 수행실적</span>
-      <h2 class="sec-title">다섯 가지 현장</h2>
-      <p class="sec-lead">제약·의료 심포지엄부터 기업 미팅, 학회, 공공·소비자 프로그램, 웨비나까지 — 와라야가 운영한 대표 수행실적입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      <span class="eyebrow" data-i18n="casesEyebrow">Featured Cases · 대표 수행실적</span>
+      <h2 class="sec-title" data-i18n="casesTitle">다섯 가지 현장</h2>
+      <p class="sec-lead" data-i18n="casesLead">제약·의료 심포지엄부터 기업 미팅, 학회, 공공·소비자 프로그램, 웨비나까지 — 와라야가 운영한 대표 수행실적입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
     </div>
-    <div class="tabs" id="caseTabs" role="tablist" aria-label="대표 수행실적 분류">
+    <div class="tabs" id="caseTabs" role="tablist" aria-label="대표 수행실적 분류" data-i18n-attr="aria-label:casesTabsAria">
       <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
     </div>
     <article class="case-panel" id="casePanel" aria-live="polite"></article>
@@ -807,21 +857,21 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
   <div class="sec-tint" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <span class="eyebrow">Why WARAYA · 핵심역량</span>
-      <h2 class="sec-title">체계로 운영하고, 사람으로 완성한다.</h2>
-      <p class="sec-lead">SYSTEM 01–03과 PEOPLE 04–06, 여섯 가지 핵심역량이 하나의 행사를 완성합니다.</p>
+      <span class="eyebrow" data-i18n="whyEyebrow">Why WARAYA · 핵심역량</span>
+      <h2 class="sec-title" data-i18n="whyTitle">체계로 운영하고, 사람으로 완성한다.</h2>
+      <p class="sec-lead" data-i18n="whyLead">SYSTEM 01–03과 PEOPLE 04–06, 여섯 가지 핵심역량이 하나의 행사를 완성합니다.</p>
     </div>
     <div class="why-group">
-      <div class="why-group-head" style="--c:var(--blue)" data-reveal><i></i><h3>SYSTEM</h3><span>운영의 체계 — 01 · 02 · 03</span></div>
+      <div class="why-group-head" style="--c:var(--blue)" data-reveal><i></i><h3>SYSTEM</h3><span data-i18n="whySysSub">운영의 체계 — 01 · 02 · 03</span></div>
       <div class="why-grid" id="whySystem"></div>
     </div>
     <div class="why-group">
-      <div class="why-group-head" style="--c:var(--pink)" data-reveal><i></i><h3>PEOPLE</h3><span>사람의 완성 — 04 · 05 · 06</span></div>
+      <div class="why-group-head" style="--c:var(--pink)" data-reveal><i></i><h3>PEOPLE</h3><span data-i18n="whyPplSub">사람의 완성 — 04 · 05 · 06</span></div>
       <div class="why-grid" id="whyPeople"></div>
     </div>
     <p class="why-tip" data-reveal>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 4v7h-7"/></svg>
-      카드를 누르면(또는 Enter) 뒤집혀 세부 실행 항목을 보여 줍니다. 한 번 더 누르면 앞면으로 돌아옵니다.
+      <span data-i18n="whyTip">카드를 누르면(또는 Enter) 뒤집혀 세부 실행 항목을 보여 줍니다. 한 번 더 누르면 앞면으로 돌아옵니다.</span>
     </p>
   </div>
 </section>
@@ -833,14 +883,18 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
       <div class="contact-bg" aria-hidden="true"></div>
       <div class="contact-veil" aria-hidden="true"></div>
       <div class="contact-inner">
-        <span class="contact-eyebrow">Contact · 문의하기</span>
-        <h2 class="contact-title">페어링 하시겠습니까?</h2>
-        <p class="contact-lead">행사의 성공을 넘어 더 큰 가치를 만들겠습니다.</p>
+        <span class="contact-eyebrow" data-i18n="contactEyebrow">Contact · 문의하기</span>
+        <h2 class="contact-title" data-i18n="contactTitle">페어링 하시겠습니까?</h2>
+        <p class="contact-lead" data-i18n="contactLead">행사의 성공을 넘어 더 큰 가치를 만들겠습니다.</p>
         <span class="contact-sign" aria-hidden="true">
           <i style="background:var(--pink)"></i><i style="background:var(--orange)"></i><i style="background:var(--blue)"></i><i style="background:var(--purple)"></i><i style="background:var(--yellow)"></i>
           PAIRPLAY, WARAYA
         </span>
         <div class="contact-chips" id="contactChips"></div>
+        <a class="pdf-link" id="contactPdf" href="assets/WARAYA_Company_Profile_2026_KR.pdf" download="WARAYA_2026_회사소개서.pdf" data-download-ko="WARAYA_2026_회사소개서.pdf" data-download-en="WARAYA_Company_Profile_2026_KR.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          <span data-i18n="contactPdf">2026 회사소개서 PDF 다운로드 (8.9MB)</span>
+        </a>
       </div>
     </div>
   </div>
@@ -859,35 +913,41 @@ a.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
   </div>
   <div class="wrap footer-inner">
     <div class="f-brand">
-      <img src="assets/logo-waraya.png" alt="WARAYA 로고" width="940" height="312" loading="lazy">
-      <p>(주)와라야 · 가치놀다<br>사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시</p>
+      <img src="assets/logo-waraya.png" alt="WARAYA 로고" width="940" height="312" loading="lazy" data-i18n-attr="alt:footerLogoAlt">
+      <p data-i18n-html="footerBrand">(주)와라야 · 가치놀다<br>사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시</p>
     </div>
     <div class="f-col">
       <h5>COMPANY</h5>
-      <p>대표 정영석<br>설립 2018년 4월 11일<br>마케팅팀 · 국제회의팀 · 디자인팀 · 재경/관리팀</p>
+      <p data-i18n-html="footerCompany">대표 정영석<br>설립 2018년 4월 11일<br>마케팅팀 · 국제회의팀 · 디자인팀 · 재경/관리팀</p>
     </div>
     <div class="f-col f-top-col">
       <h5>MENU</h5>
-      <a href="#about">회사소개</a>
-      <a href="#stats">수행실적</a>
-      <a href="#cases">대표 수행실적</a>
-      <a href="#why">핵심역량</a>
-      <a href="#contact">문의하기</a>
+      <a href="#about" data-i18n="footAbout">회사소개</a>
+      <a href="#stats" data-i18n="footStats">수행실적</a>
+      <a href="#cases" data-i18n="footCases">대표 수행실적</a>
+      <a href="#why" data-i18n="footWhy">핵심역량</a>
+      <a href="#contact" data-i18n="footContact">문의하기</a>
     </div>
   </div>
   <div class="wrap f-bottom">
-    <span>© 2027 (주)와라야 WARAYA. All rights reserved.</span>
-    <span>본 페이지의 모든 수치는 (주)와라야 2026 회사소개서를 기준으로 합니다.</span>
+    <span data-i18n="copyright">© 2027 (주)와라야 WARAYA. All rights reserved.</span>
+    <span data-i18n="footerNote">본 페이지의 모든 수치는 (주)와라야 2026 회사소개서를 기준으로 합니다.</span>
   </div>
 </footer>
 
 <!-- ============ LIGHTBOX ============ -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="행사 사진 크게 보기" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="행사 사진 크게 보기" data-i18n-attr="aria-label:lbAria" hidden>
   <div class="lb-count" id="lbCount">1 / 6</div>
-  <button class="lb-close" id="lbClose" aria-label="닫기 (Esc)">✕</button>
-  <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진 (←)">‹</button>
+  <button class="lb-close" id="lbClose" aria-label="닫기 (Esc)" data-i18n-attr="aria-label:lbCloseAria">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진 (←)" data-i18n-attr="aria-label:lbPrevAria">‹</button>
   <figure class="lb-figure"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
-  <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진 (→)">›</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진 (→)" data-i18n-attr="aria-label:lbNextAria">›</button>
+</div>
+
+<!-- ============ TOAST (복사 알림) ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="toast-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+  <span id="toastMsg"></span>
 </div>
 
 <noscript>
@@ -904,6 +964,8 @@ const CONFIG = {
   email:     "waraya@waraya.co.kr",
   phone:     "02-469-1130",
   address:   "서울 성동구 왕십리로 10길 6, 서울숲비즈포레 417호",
+  /* EN 모드에서 표시·복사되는 영문 주소 (지도 검색 링크는 한국어 주소를 그대로 사용) */
+  addressEn: "417, Seoul Forest Bizfore, 6 Wangsimni-ro 10-gil, Seongdong-gu, Seoul",
 
   /* 조직도에 직원 실명 표시 여부 — 공개 배포 전에 꼭 확인하세요. false면 이름이 흐려집니다. */
   showStaffNames: true
@@ -920,84 +982,117 @@ const DATA = {
     { year: 2026, value: 57 }
   ],
   types: [
-    { name: "숙박",     value: 93, byYear: [27, 23, 23, 20], color: "--blue",   colorHex: "#3E73A8" },
-    { name: "학술행사", value: 63, byYear: [9, 12, 23, 19],  color: "--purple", colorHex: "#7A4E9E" },
-    { name: "당일",     value: 35, byYear: [2, 0, 20, 13],   color: "--orange", colorHex: "#D9793F" },
-    { name: "웨비나",   value: 18, byYear: [0, 10, 5, 3],    color: "--yellow", colorHex: "#D6B43C" },
-    { name: "기업행사", value: 8,  byYear: [1, 4, 1, 2],     color: "--pink",   colorHex: "#BE3D7E" },
-    { name: "정부행사", value: 2,  byYear: [0, 1, 1, 0],     color: "--gray",   colorHex: "#9A9AA3" }
+    { name: "숙박",     nameEn: "Overnight",         value: 93, byYear: [27, 23, 23, 20], color: "--blue",   colorHex: "#3E73A8" },
+    { name: "학술행사", nameEn: "Academic Congress", value: 63, byYear: [9, 12, 23, 19],  color: "--purple", colorHex: "#7A4E9E" },
+    { name: "당일",     nameEn: "Single-day",        value: 35, byYear: [2, 0, 20, 13],   color: "--orange", colorHex: "#D9793F" },
+    { name: "웨비나",   nameEn: "Webinar",           value: 18, byYear: [0, 10, 5, 3],    color: "--yellow", colorHex: "#D6B43C" },
+    { name: "기업행사", nameEn: "Corporate Event",   value: 8,  byYear: [1, 4, 1, 2],     color: "--pink",   colorHex: "#BE3D7E" },
+    { name: "정부행사", nameEn: "Government Event",  value: 2,  byYear: [0, 1, 1, 0],     color: "--gray",   colorHex: "#9A9AA3" }
   ],
   kpis: [
-    { value: 219,   unit: "건",  label: "4년 운영행사",     note: "2023 – 2026",          color: "--blue",   ink: "--blue-ink",   tint: "--blue-tint" },
-    { value: 93,    unit: "건",  label: "숙박형 행사",      note: "전체의 42.5%",         color: "--purple", ink: "--purple-ink", tint: "--purple-tint" },
-    { value: 13029, unit: "명",  label: "누적 참석자",      note: "4년간 누적",           color: "--pink",   ink: "--pink-ink",   tint: "--pink-tint" },
-    { value: 1663,  unit: "명",  label: "최대 운영 규모",   note: "단일 행사 최대 인원",  color: "--orange", ink: "--orange-ink", tint: "--orange-tint" },
-    { value: 64,    unit: "개국", label: "국제행사 참여 국가", note: "최대 1,663명 규모",  color: "--yellow", ink: "--yellow-ink", tint: "--yellow-tint" }
+    { value: 219,   unit: "건",  unitEn: "events",    label: "4년 운영행사",       labelEn: "Events over 4 years",             note: "2023 – 2026",         noteEn: "2023 – 2026",                color: "--blue",   ink: "--blue-ink",   tint: "--blue-tint" },
+    { value: 93,    unit: "건",  unitEn: "events",    label: "숙박형 행사",        labelEn: "Overnight events",                note: "전체의 42.5%",        noteEn: "42.5% of all events",        color: "--purple", ink: "--purple-ink", tint: "--purple-tint" },
+    { value: 13029, unit: "명",  unitEn: "attendees", label: "누적 참석자",        labelEn: "Cumulative attendees",            note: "4년간 누적",          noteEn: "4-year cumulative total",    color: "--pink",   ink: "--pink-ink",   tint: "--pink-tint" },
+    { value: 1663,  unit: "명",  unitEn: "attendees", label: "최대 운영 규모",     labelEn: "Largest single event",            note: "단일 행사 최대 인원", noteEn: "Most attendees at one event", color: "--orange", ink: "--orange-ink", tint: "--orange-tint" },
+    { value: 64,    unit: "개국", unitEn: "countries", label: "국제행사 참여 국가", labelEn: "Countries at global events", note: "최대 1,663명 규모",  noteEn: "Up to 1,663 attendees",      color: "--yellow", ink: "--yellow-ink", tint: "--yellow-tint" }
   ],
   partners: [
-    { file: "partner-01-hanlim.png",  name: "한림제약" },
-    { file: "partner-02-ankook.png",  name: "안국약품" },
-    { file: "partner-03-samil.png",   name: "Samil" },
-    { file: "partner-04-bukwang.png", name: "부광약품" },
-    { file: "partner-05-yuyu.png",    name: "Yuyu" },
-    { file: "partner-06-arthrex.png", name: "Arthrex" },
-    { file: "partner-07-galderma.png",name: "GALDERMA" },
-    { file: "partner-08-candela.png", name: "CANDELA" },
-    { file: "partner-09-cynosure.png",name: "CYNOSURE LUTRONIC" },
-    { file: "partner-10-zplab.png",   name: "ZP LAB" },
-    { file: "partner-11-keri.png",    name: "KERI 한국전기연구원" },
-    { file: "partner-12-mof.png",     name: "해양수산부" }
+    { file: "partner-01-hanlim.png",  name: "한림제약", nameEn: "Hanlim Pharm" },
+    { file: "partner-02-ankook.png",  name: "안국약품", nameEn: "Ankook Pharm" },
+    { file: "partner-03-samil.png",   name: "Samil", nameEn: "Samil" },
+    { file: "partner-04-bukwang.png", name: "부광약품", nameEn: "Bukwang Pharm" },
+    { file: "partner-05-yuyu.png",    name: "Yuyu", nameEn: "Yuyu" },
+    { file: "partner-06-arthrex.png", name: "Arthrex", nameEn: "Arthrex" },
+    { file: "partner-07-galderma.png",name: "GALDERMA", nameEn: "GALDERMA" },
+    { file: "partner-08-candela.png", name: "CANDELA", nameEn: "CANDELA" },
+    { file: "partner-09-cynosure.png",name: "CYNOSURE LUTRONIC", nameEn: "CYNOSURE LUTRONIC" },
+    { file: "partner-10-zplab.png",   name: "ZP LAB", nameEn: "ZP LAB" },
+    { file: "partner-11-keri.png",    name: "KERI 한국전기연구원", nameEn: "KERI · Korea Electrotechnology Research Institute" },
+    { file: "partner-12-mof.png",     name: "해양수산부", nameEn: "Ministry of Oceans and Fisheries" }
   ],
   cases: [
     {
-      kr: "제약·의료 심포지엄", en: "Medical Symposium",
+      kr: "제약·의료 심포지엄", en: "Medical Symposium", tabEn: "Medical Symposium",
       overview: "숙박형 심포지엄 · Faculty 80–200명",
+      overviewEn: "Overnight symposium · 80–200 faculty",
       scope: ["기획 및 운영", "참석자 관리", "제작물", "현장 운영", "결과보고"],
+      scopeEn: ["Planning & Operations", "Attendee Management", "Production Materials", "On-site Operations", "Reporting"],
       venue: "행사 규모와 목적에 최적화된 장소 제안",
+      venueEn: "Venue recommendations tailored to event size and purpose",
       photos: ["case-medical-1.jpg","case-medical-2.jpg","case-medical-3.jpg","case-medical-4.jpg","case-medical-5.jpg","case-medical-6.jpg"]
     },
     {
-      kr: "기업 미팅 & POA", en: "Corporate Meetings & POA",
+      kr: "기업 미팅 & POA", en: "Corporate Meetings & POA", tabEn: "Corporate & POA",
       overview: "숙박형 행사지원 · Faculty 80–100명",
+      overviewEn: "Overnight event support · 80–100 faculty",
       scope: ["기획 및 운영", "참석자 관리", "제작물", "현장 운영", "결과보고"],
+      scopeEn: ["Planning & Operations", "Attendee Management", "Production Materials", "On-site Operations", "Reporting"],
       venue: "행사 규모와 목적에 최적화된 장소 제안",
+      venueEn: "Venue recommendations tailored to event size and purpose",
       photos: ["case-corporate-1.jpg","case-corporate-2.jpg","case-corporate-3.jpg","case-corporate-4.jpg","case-corporate-5.jpg","case-corporate-6.jpg"]
     },
     {
-      kr: "학회 및 학술대회", en: "Scientific Congress & Conferences",
+      kr: "학회 및 학술대회", en: "Scientific Congress & Conferences", tabEn: "Scientific Congress",
       overview: "숙박형 심포지엄 · Faculty 80–100명",
+      overviewEn: "Overnight symposium · 80–100 faculty",
       scope: ["기획 및 운영", "참석자 관리", "제작물", "현장 운영", "결과보고"],
+      scopeEn: ["Planning & Operations", "Attendee Management", "Production Materials", "On-site Operations", "Reporting"],
       venue: "행사 규모와 목적에 최적화된 장소 제안",
+      venueEn: "Venue recommendations tailored to event size and purpose",
       photos: ["case-scientific-1.jpg","case-scientific-2.jpg","case-scientific-3.jpg","case-scientific-4.jpg","case-scientific-5.jpg","case-scientific-6.jpg"]
     },
     {
-      kr: "공공·소비자 프로그램", en: "Public & Consumer Experiences",
+      kr: "공공·소비자 프로그램", en: "Public & Consumer Experiences", tabEn: "Public & Consumer",
       overview: "숙박형 심포지엄 · Faculty 100–200명",
+      overviewEn: "Overnight symposium · 100–200 faculty",
       scope: ["브랜드 체험 프로그램 기획", "팝업 및 프로모션 공간 기획", "현장 운영 및 고객 응대", "운영 결과 보고"],
+      scopeEn: ["Brand experience program planning", "Pop-up & promotional space planning", "On-site operations & guest services", "Operations reporting"],
       venue: "",
+      venueEn: "",
       photos: ["case-public-1.jpg","case-public-2.jpg","case-public-3.jpg","case-public-4.jpg","case-public-5.jpg","case-public-6.jpg"]
     },
     {
-      kr: "웨비나 & 하이브리드", en: "Webinar & Hybrid Meetings",
+      kr: "웨비나 & 하이브리드", en: "Webinar & Hybrid Meetings", tabEn: "Webinar & Hybrid",
       overview: "온라인 강의",
+      overviewEn: "Online lecture",
       scope: ["온라인 등록 시스템 운영", "실시간 송출 및 기술 지원", "참가자 질의응답 및 참여 지원", "접속현황 분석 및 결과 보고"],
+      scopeEn: ["Online registration system operations", "Live streaming & technical support", "Q&A and attendee engagement", "Connection analytics & reporting"],
       venue: "",
+      venueEn: "",
       photos: ["case-webinar-1.jpg","case-webinar-2.jpg","case-webinar-3.jpg","case-webinar-4.jpg","case-webinar-5.jpg","case-webinar-6.jpg"]
     }
   ],
   why: [
     { no: "01", group: "SYSTEM", color: "pink",   en: "One PM, One Communication", line: "한 명의 PM이 처음부터 끝까지",
-      items: ["전담 책임 운영", "직접 TM 및 참석자 이력 관리", "표준화된 업무 관리 시스템"], summary: "업무 공백 없는 안정적인 PM 운영", icon: "people" },
+      lineEn: "One dedicated PM, from start to finish",
+      items: ["전담 책임 운영", "직접 TM 및 참석자 이력 관리", "표준화된 업무 관리 시스템"],
+      itemsEn: ["Dedicated project ownership", "Direct telemarketing & attendee history management", "Standardized workflow management system"],
+      summary: "업무 공백 없는 안정적인 PM 운영", summaryEn: "Stable PM operations with no gaps", icon: "people" },
     { no: "02", group: "SYSTEM", color: "orange", en: "Technical Production", line: "기술로 완성하는 행사 품질",
-      items: ["자체 Webinar Platform", "AV · LED 통합 시스템", "사전 리허설 기반 품질 검증"], summary: "행사 맞춤형 Technical Solution", icon: "gear" },
+      lineEn: "Event quality, completed by technology",
+      items: ["자체 Webinar Platform", "AV · LED 통합 시스템", "사전 리허설 기반 품질 검증"],
+      itemsEn: ["In-house webinar platform", "Integrated AV · LED systems", "Quality assurance through pre-event rehearsals"],
+      summary: "행사 맞춤형 Technical Solution", summaryEn: "Technical solutions tailored to each event", icon: "gear" },
     { no: "03", group: "SYSTEM", color: "blue",   en: "Risk Management", line: "예측되는 리스크까지 미리 관리",
-      items: ["단계별 Check List", "돌발상황 대응 프로세스", "운영 이력 기반 선제 대응"], summary: "예측 가능한 리스크까지 관리", icon: "bulb" },
+      lineEn: "Managing even foreseeable risks in advance",
+      items: ["단계별 Check List", "돌발상황 대응 프로세스", "운영 이력 기반 선제 대응"],
+      itemsEn: ["Step-by-step checklists", "Incident response procedures", "Proactive response based on operational history"],
+      summary: "예측 가능한 리스크까지 관리", summaryEn: "Managing even predictable risks", icon: "bulb" },
     { no: "04", group: "PEOPLE", color: "purple", en: "Compliance", line: "규정을 지키는 안정적인 운영",
-      items: ["CP 교육 정기 시행", "공정경쟁규약 준수", "제약 행사 운영 표준 적용"], summary: "규정 기반의 안정적인 행사 운영", icon: "globe" },
+      lineEn: "Compliant, reliable operations",
+      items: ["CP 교육 정기 시행", "공정경쟁규약 준수", "제약 행사 운영 표준 적용"],
+      itemsEn: ["Regular CP (compliance) training", "Adherence to the Fair Competition Code", "Application of pharma event operation standards"],
+      summary: "규정 기반의 안정적인 행사 운영", summaryEn: "Reliable events grounded in compliance", icon: "globe" },
     { no: "05", group: "PEOPLE", color: "yellow", en: "Information Security", line: "개인정보와 자료를 철저하게",
-      items: ["개인정보 보호 교육", "정보보안 협약서 작성", "NAS 기반 자료 관리·보안 프로그램 운영"], summary: "철저한 개인정보 및 정보보안 관리", icon: "lock" },
+      lineEn: "Rigorous protection of personal data and materials",
+      items: ["개인정보 보호 교육", "정보보안 협약서 작성", "NAS 기반 자료 관리·보안 프로그램 운영"],
+      itemsEn: ["Privacy protection training", "Information security agreements", "NAS-based file management & security programs"],
+      summary: "철저한 개인정보 및 정보보안 관리", summaryEn: "Thorough privacy and information security management", icon: "lock" },
     { no: "06", group: "PEOPLE", color: "gray",   en: "Hospitality", line: "고객의 신뢰를 만드는 응대",
-      items: ["서비스 마인드 교육", "기본 예절 및 응대 교육", "HCP 중심 응대 프로세스"], summary: "고객 신뢰를 만드는 서비스 마인드", icon: "heart" }
+      lineEn: "Service that builds client trust",
+      items: ["서비스 마인드 교육", "기본 예절 및 응대 교육", "HCP 중심 응대 프로세스"],
+      itemsEn: ["Service mindset training", "Etiquette and customer service training", "HCP-centered service process"],
+      summary: "고객 신뢰를 만드는 서비스 마인드", summaryEn: "A service mindset that earns client trust", icon: "heart" }
   ]
 };
 
@@ -1014,13 +1109,264 @@ const ICONS = {
   web:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9z"/></svg>',
   insta:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 4v7h-7"/></svg>',
-  pin2:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>'
+  pin2:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+  copy:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15h-.7A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8v.7"/></svg>'
 };
+
+/* =========================================================
+   2-2) 다국어 (KR / EN)
+   - 정적 텍스트: HTML의 data-i18n / data-i18n-html / data-i18n-attr
+   - 동적 섹션: DATA의 *En 필드를 렌더 함수가 LANG에 따라 선택
+   ========================================================= */
+const I18N = {
+  ko: {
+    docTitle: "(주)와라야 WARAYA — PairPlay | MICE 전문 에이전시",
+    metaDesc: "와라야는 PairPlay 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시입니다. 제약·의료 심포지엄, 기업 미팅 & POA, 학회·학술대회, 공공·소비자 프로그램, 웨비나 & 하이브리드.",
+    brandAria: "(주)와라야 홈으로",
+    brandLogoAlt: "WARAYA pairplay 로고",
+    navAria: "주요 섹션",
+    mnavAria: "모바일 메뉴",
+    langAria: "언어 선택",
+    menuOpen: "메뉴 열기",
+    menuClose: "메뉴 닫기",
+    navAbout: "회사소개",
+    navPartners: "파트너십",
+    navStats: "수행실적",
+    navCases: "대표실적",
+    navWhy: "핵심역량",
+    navContact: "문의하기",
+    heroAria: "와라야 소개",
+    heroEyebrow: "MICE 전문 에이전시 · SINCE 2018",
+    heroTitle: '사람과 브랜드,<br>그리고 경험을 잇는<br><span class="grad">MICE 전문 에이전시</span>',
+    heroLead: "와라야는 <b>PairPlay</b> 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시입니다. 2018년 4월 11일 설립 이후, 4년간 219건의 운영행사를 이어 왔습니다.",
+    heroCtaAbout: "회사소개 보기",
+    heroCtaStats: "수행실적 살펴보기",
+    heroPdf: "회사소개서 PDF",
+    hk1v: "219건", hk1l: "4년 운영행사",
+    hk2v: "13,029명", hk2l: "누적 참석자",
+    hk3v: "1,663명", hk3l: "최대 운영 규모",
+    hk4v: "64개국", hk4l: "국제행사 경험",
+    scrollAria: "아래로 스크롤",
+    aboutEyebrow: "About · 회사소개",
+    aboutTitle: "PairPlay — 사람과 브랜드,<br>그리고 경험을 연결합니다.",
+    aboutQuote: "“와라야는 <em>PairPlay</em> 라는 철학을 바탕으로 사람과 브랜드, 그리고 경험을 연결하는 <em>MICE 전문 에이전시</em>입니다.”",
+    aboutText: "행사 기획부터 현장 운영, 제작물과 영상까지. 와라야는 하나의 행사가 하나의 팀처럼 움직이도록 설계하고 운영합니다.",
+    factFoundedLabel: "설립연도",
+    factFoundedValue: "2018년 4월 11일",
+    factTeamLabel: "인력구성",
+    factTeamValue: "마케팅팀 · 국제회의팀 · 디자인팀 · 재경/관리팀",
+    factSloganLabel: "슬로건",
+    factSloganValue: "PairPlay <small>— 사람과 브랜드, 경험을 페어링하다</small>",
+    bizHead: "사업분야",
+    biz1Title: "<span>MICE</span>행사 대행 · 회의 기획/실행",
+    biz1li1: "행사 대행",
+    biz1li2: "회의 기획 / 실행 — 메디컬 · 이벤트 · 기업내부 · 국제회의 등",
+    biz2li2: "광고 홍보 design",
+    biz2li3: "CI / BI 개발",
+    biz3Title: "<span>PHOTO / MOVIE</span>영상 촬영 · 제작",
+    biz3li1: "영상 촬영",
+    biz3li2: "영상 제작 / 편집",
+    orgHead: "조직도",
+    orgNote: "CEO 1인 · Design Team 2인 · Marketing Team (1) 6인 · Marketing Team (2) 2인 구성 (2026 회사소개서 기준)",
+    ceoName: "정영석 대표",
+    teamMembers2: "2명",
+    teamMembers6: "6명",
+    orgName1: "정성남", orgName2: "권아영", orgName3: "전은진", orgName4: "최성헌", orgName5: "김희재",
+    orgName6: "고형빈", orgName7: "오현호", orgName8: "김태연", orgName9: "송선미", orgName10: "이자연",
+    roleHeadCD: "실장 · Creative Director",
+    roleMgrCD: "매니저 · Creative Director",
+    roleSrSAE: "과장 · Senior Account Executive",
+    roleMgrAE: "매니저 · Account Executive",
+    partnersEyebrow: "Partners · 파트너십",
+    partnersTitle: "함께해 온 파트너",
+    partnersLead: "제약·의료, 학술, 공공 분야의 파트너와 함께해 왔습니다.",
+    statsEyebrow: "Track Record · 수행실적",
+    statsTitle: "숫자로 보는 와라야",
+    statsLead: "2023년부터 2026년까지, 4년간의 운영행사 실적입니다. 차트와 표에 마우스를 올리면 자세한 수치를 볼 수 있습니다.",
+    barTitle: "연도별 운영행사",
+    unitEvents: "단위: 건",
+    barSub: "2023년 39건 → 2025년 73건",
+    barAria: "연도별 운영행사: 2023년 39건, 2024년 50건, 2025년 73건, 2026년 57건",
+    donutTitle: "유형별 운영행사",
+    donutTotalBadge: "총 219건",
+    donutSub: "숙박형 행사가 93건(42.5%)으로 가장 많습니다.",
+    donutAria: "유형별 운영행사 비중 도넛 차트",
+    donutTotal: "총 운영행사",
+    tableTitle: "연도별 · 유형별 수행실적",
+    tableCaption: "2023년부터 2026년까지 유형별 운영행사 수",
+    tableFoot: "2023–2026년 운영행사 기준. 숙박형 행사 비중은 <b>93 / 219 = 42.5%</b>이며, 유형별 합계 219건은 연도별 합계(39 + 50 + 73 + 57)와 일치합니다.",
+    thType: "유형",
+    thTotal: "합계",
+    tfootTotal: "연도별 합계",
+    casesEyebrow: "Featured Cases · 대표 수행실적",
+    casesTitle: "다섯 가지 현장",
+    casesLead: "제약·의료 심포지엄부터 기업 미팅, 학회, 공공·소비자 프로그램, 웨비나까지 — 와라야가 운영한 대표 수행실적입니다. 사진을 누르면 크게 볼 수 있습니다.",
+    casesTabsAria: "대표 수행실적 분류",
+    whyEyebrow: "Why WARAYA · 핵심역량",
+    whyTitle: "체계로 운영하고, 사람으로 완성한다.",
+    whyLead: "SYSTEM 01–03과 PEOPLE 04–06, 여섯 가지 핵심역량이 하나의 행사를 완성합니다.",
+    whySysSub: "운영의 체계 — 01 · 02 · 03",
+    whyPplSub: "사람의 완성 — 04 · 05 · 06",
+    whyTip: "카드를 누르면(또는 Enter) 뒤집혀 세부 실행 항목을 보여 줍니다. 한 번 더 누르면 앞면으로 돌아옵니다.",
+    contactEyebrow: "Contact · 문의하기",
+    contactTitle: "페어링 하시겠습니까?",
+    contactLead: "행사의 성공을 넘어 더 큰 가치를 만들겠습니다.",
+    contactPdf: "2026 회사소개서 PDF 다운로드 (8.9MB)",
+    chipEmail: "이메일",
+    chipPhone: "연락처",
+    chipAddress: "주소",
+    copyLabel: "복사",
+    copyEmailAria: "이메일 복사",
+    copyPhoneAria: "연락처 복사",
+    copyAddressAria: "주소 복사",
+    toastCopied: { email: "이메일을 복사했어요 · {v}", phone: "연락처를 복사했어요 · {v}", address: "주소를 복사했어요 · {v}" },
+    toastFail: "복사하지 못했어요. 직접 선택해 주세요.",
+    footerBrand: "(주)와라야 · 가치놀다<br>사람과 브랜드, 그리고 경험을 연결하는 MICE 전문 에이전시",
+    footerLogoAlt: "WARAYA 로고",
+    footerCompany: "대표 정영석<br>설립 2018년 4월 11일<br>마케팅팀 · 국제회의팀 · 디자인팀 · 재경/관리팀",
+    footAbout: "회사소개",
+    footStats: "수행실적",
+    footCases: "대표 수행실적",
+    footWhy: "핵심역량",
+    footContact: "문의하기",
+    copyright: "© 2027 (주)와라야 WARAYA. All rights reserved.",
+    footerNote: "본 페이지의 모든 수치는 (주)와라야 2026 회사소개서를 기준으로 합니다.",
+    lbAria: "행사 사진 크게 보기",
+    lbCloseAria: "닫기 (Esc)",
+    lbPrevAria: "이전 사진 (←)",
+    lbNextAria: "다음 사진 (→)"
+  },
+  en: {
+    docTitle: "WARAYA — PairPlay | MICE Specialist Agency",
+    metaDesc: "WARAYA is a MICE specialist agency connecting people, brands, and experiences through the philosophy of PairPlay. Medical symposia, corporate meetings & POA, academic congresses, public & consumer programs, webinars & hybrid events.",
+    brandAria: "WARAYA — Home",
+    brandLogoAlt: "WARAYA pairplay logo",
+    navAria: "Main sections",
+    mnavAria: "Mobile menu",
+    langAria: "Language",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    navAbout: "About",
+    navPartners: "Partners",
+    navStats: "Track Record",
+    navCases: "Featured Cases",
+    navWhy: "Why WARAYA",
+    navContact: "Contact",
+    heroAria: "About WARAYA",
+    heroEyebrow: "MICE SPECIALIST AGENCY · SINCE 2018",
+    heroTitle: 'Connecting<br>people, brands,<br>and experiences —<br><span class="grad">MICE specialist agency</span>',
+    heroLead: "WARAYA is a MICE specialist agency connecting people, brands, and experiences through the philosophy of <b>PairPlay</b>. Since our founding on April 11, 2018, we have delivered 219 events over four years.",
+    heroCtaAbout: "About WARAYA",
+    heroCtaStats: "View Track Record",
+    heroPdf: "Company Profile (PDF)",
+    hk1v: "219", hk1l: "Events over 4 years",
+    hk2v: "13,029", hk2l: "Cumulative attendees",
+    hk3v: "1,663", hk3l: "Largest single event",
+    hk4v: "64", hk4l: "Countries at global events",
+    scrollAria: "Scroll down",
+    aboutEyebrow: "About",
+    aboutTitle: "PairPlay — Connecting people, brands,<br>and experiences.",
+    aboutQuote: "“Guided by the philosophy of <em>PairPlay</em>, WARAYA is a <em>MICE specialist agency</em> connecting people, brands, and experiences.”",
+    aboutText: "From event planning and on-site operations to production materials and video, WARAYA designs and runs every event so that it moves as one team.",
+    factFoundedLabel: "Founded",
+    factFoundedValue: "April 11, 2018",
+    factTeamLabel: "Organization",
+    factTeamValue: "Marketing · International Conference · Design · Finance & Administration",
+    factSloganLabel: "Slogan",
+    factSloganValue: "PairPlay <small>— Pairing people, brands, and experiences</small>",
+    bizHead: "Business Areas",
+    biz1Title: "<span>MICE</span>Event Management · Conference Planning &amp; Execution",
+    biz1li1: "Event management",
+    biz1li2: "Conference planning & execution — medical, events, internal corporate, international conferences",
+    biz2li2: "Advertising & PR design",
+    biz2li3: "CI / BI development",
+    biz3Title: "<span>PHOTO / MOVIE</span>Video Production",
+    biz3li1: "Video shooting",
+    biz3li2: "Video production & editing",
+    orgHead: "Organization",
+    orgNote: "1 CEO · Design Team 2 · Marketing Team (1) 6 · Marketing Team (2) 2 (based on the 2026 Company Profile)",
+    ceoName: "Youngseok Jung",
+    teamMembers2: "2",
+    teamMembers6: "6",
+    orgName1: "Seongnam Jeong", orgName2: "Ahyeong Kwon", orgName3: "Eunjin Jeon", orgName4: "Seongheon Choi", orgName5: "Heejae Kim",
+    orgName6: "Hyungbin Ko", orgName7: "Hyunho Oh", orgName8: "Taeyeon Kim", orgName9: "Sunmi Song", orgName10: "Jayeon Lee",
+    roleHeadCD: "Department Head · Creative Director",
+    roleMgrCD: "Manager · Creative Director",
+    roleSrSAE: "Senior Manager · Senior Account Executive",
+    roleMgrAE: "Manager · Account Executive",
+    partnersEyebrow: "Partners",
+    partnersTitle: "Our Partners",
+    partnersLead: "We have worked with partners across pharma & healthcare, academia, and the public sector.",
+    statsEyebrow: "Track Record",
+    statsTitle: "WARAYA in Numbers",
+    statsLead: "Four years of event delivery, 2023 through 2026. Hover over the charts and table for more detail.",
+    barTitle: "Events by Year",
+    unitEvents: "Unit: events",
+    barSub: "39 events in 2023 → 73 in 2025",
+    barAria: "Events by year: 2023 — 39, 2024 — 50, 2025 — 73, 2026 — 57",
+    donutTitle: "Events by Type",
+    donutTotalBadge: "219 total",
+    donutSub: "Overnight events are the largest category at 93 (42.5%).",
+    donutAria: "Donut chart of events by type",
+    donutTotal: "Total events",
+    tableTitle: "Performance by Year & Type",
+    tableCaption: "Number of events by type, 2023–2026",
+    tableFoot: "Based on events delivered 2023–2026. Overnight events account for <b>93 / 219 = 42.5%</b>, and the type total of 219 matches the yearly total (39 + 50 + 73 + 57).",
+    thType: "Type",
+    thTotal: "Total",
+    tfootTotal: "Total by Year",
+    casesEyebrow: "Featured Cases",
+    casesTitle: "Five Scenes from the Field",
+    casesLead: "From medical symposia to corporate meetings, academic congresses, public & consumer programs, and webinars — these are representative events delivered by WARAYA. Click any photo to view it larger.",
+    casesTabsAria: "Featured case categories",
+    whyEyebrow: "Why WARAYA",
+    whyTitle: "Run on systems. Completed by people.",
+    whyLead: "SYSTEM 01–03 and PEOPLE 04–06 — six core capabilities that complete every event.",
+    whySysSub: "The system of delivery — 01 · 02 · 03",
+    whyPplSub: "The human touch — 04 · 05 · 06",
+    whyTip: "Click a card (or press Enter) to flip it and see the details. Click again to return to the front.",
+    contactEyebrow: "Contact",
+    contactTitle: "Shall we pair?",
+    contactLead: "Beyond a successful event, we create greater value.",
+    contactPdf: "Download Company Profile (PDF, 8.9MB)",
+    chipEmail: "Email",
+    chipPhone: "Phone",
+    chipAddress: "Address",
+    copyLabel: "Copy",
+    copyEmailAria: "Copy email",
+    copyPhoneAria: "Copy phone",
+    copyAddressAria: "Copy address",
+    toastCopied: { email: "Copied email · {v}", phone: "Copied phone · {v}", address: "Copied address · {v}" },
+    toastFail: "Couldn’t copy — please select it manually.",
+    footerBrand: "WARAYA Inc. · Gachinolda<br>A MICE specialist agency connecting people, brands, and experiences",
+    footerLogoAlt: "WARAYA logo",
+    footerCompany: "CEO Youngseok Jung<br>Founded April 11, 2018<br>Marketing · International Conference · Design · Finance & Administration",
+    footAbout: "About",
+    footStats: "Track Record",
+    footCases: "Featured Cases",
+    footWhy: "Why WARAYA",
+    footContact: "Contact",
+    copyright: "© 2027 WARAYA Inc. All rights reserved.",
+    footerNote: "All figures on this page are based on the WARAYA 2026 Company Profile.",
+    lbAria: "View event photo larger",
+    lbCloseAria: "Close (Esc)",
+    lbPrevAria: "Previous photo (←)",
+    lbNextAria: "Next photo (→)"
+  }
+};
+const LANG_KEY = "waraya-lang";
+function readLang() { try { return localStorage.getItem(LANG_KEY) === "en" ? "en" : "ko"; } catch (e) { return "ko"; } }
+function saveLang(v) { try { localStorage.setItem(LANG_KEY, v); } catch (e) {} }
+let LANG = readLang();
+const L = () => I18N[LANG];
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const typeName = t => LANG === "en" ? t.nameEn : t.name;
+const valueWithUnit = v => LANG === "en" ? `${fmt(v)} events` : `${fmt(v)}건`;
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fmt = n => n.toLocaleString("ko-KR");
+const fmt = n => n.toLocaleString(LANG === "en" ? "en-US" : "ko-KR");
 
 /* =========================================================
    3) 헤더 · 스크롤 스파이 · 진행 바 · 모바일 메뉴
@@ -1053,7 +1399,7 @@ const fmt = n => n.toLocaleString("ko-KR");
   const setMenu = open => {
     burger.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
-    burger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    burger.setAttribute("aria-label", open ? L().menuClose : L().menuOpen);
     mnav.classList.toggle("open", open);
   };
   burger.addEventListener("click", () => setMenu(!mnav.classList.contains("open")));
@@ -1075,38 +1421,49 @@ function observeReveals(root = document) { $$("[data-reveal]:not(.in)", root).fo
 /* =========================================================
    5) 파트너 로고
    ========================================================= */
-(function partners() {
+function renderPartners(instant) {
   const grid = $("#partnerGrid");
+  grid.innerHTML = "";
   const colors = ["--pink", "--orange", "--blue", "--purple", "--yellow", "--gray"];
   DATA.partners.forEach((p, i) => {
+    const name = esc(LANG === "en" ? p.nameEn : p.name);
     const el = document.createElement("div");
     el.className = "partner";
     el.dataset.reveal = "";
+    if (instant) el.classList.add("in");
     el.style.setProperty("--d", i % 4);
     el.style.setProperty("--c", `var(${colors[i % colors.length]})`);
-    el.innerHTML = `<div class="partner-logo"><img src="assets/${p.file}" alt="${p.name} 로고" loading="lazy"></div><span class="partner-name">${p.name}</span>`;
+    el.innerHTML = `<div class="partner-logo"><img src="assets/${p.file}" alt="${name} ${LANG === "en" ? "logo" : "로고"}" loading="lazy"></div><span class="partner-name">${name}</span>`;
     grid.appendChild(el);
   });
-})();
+  if (!instant) observeReveals(grid);
+}
+(function partners() { renderPartners(false); })();
 
 /* =========================================================
    6) 수행실적 — KPI · 막대 · 도넛 · 표
    ========================================================= */
-function buildKPIs() {
+let statsShown = false;
+function buildKPIs(instant) {
   const wrap = $("#kpis");
+  wrap.innerHTML = "";
+  const en = LANG === "en";
   DATA.kpis.forEach((k, i) => {
     const el = document.createElement("div");
     el.className = "kpi";
     el.dataset.reveal = "";
+    if (instant) el.classList.add("in");
     el.style.setProperty("--d", i);
     el.style.setProperty("--c", `var(${k.color})`);
     el.style.setProperty("--ci", `var(${k.ink})`);
     el.style.setProperty("--cs", `var(${k.tint})`);
-    el.innerHTML = `<div class="kpi-num"><span data-count="${k.value}">${reduceMotion ? fmt(k.value) : 0}</span><small>${k.unit}</small></div>
-                    <div class="kpi-label">${k.label}</div>
-                    <div class="kpi-note">${k.note}</div>`;
+    const show = reduceMotion || instant || statsShown;
+    el.innerHTML = `<div class="kpi-num"><span data-count="${k.value}">${show ? fmt(k.value) : 0}</span><small>${esc(en ? k.unitEn : k.unit)}</small></div>
+                    <div class="kpi-label">${esc(en ? k.labelEn : k.label)}</div>
+                    <div class="kpi-note">${esc(en ? k.noteEn : k.note)}</div>`;
     wrap.appendChild(el);
   });
+  if (!instant) observeReveals(wrap);
 }
 
 function buildBars() {
@@ -1137,6 +1494,7 @@ function buildDonut() {
 
   const numEl = $("#donutNum"), labelEl = $("#donutLabel");
   let acc = 0;
+  labelEl.textContent = L().donutTotal;
   // y-axis labels (0 at bottom, 80 at top) — aligned to the 25% grid lines
   const yAxis = $(".bars-y");
   yAxis.innerHTML = [80, 60, 40, 20, 0].map(v => `<span style="top:${(1 - v / 80) * 100}%">${v}</span>`).join("");
@@ -1161,20 +1519,20 @@ function buildDonut() {
     const li = document.createElement("li");
     li.style.setProperty("--c", t.colorHex);
     li.dataset.i = i;
-    li.innerHTML = `<i></i><b>${t.name}</b><em>${t.value}건</em><span>${(frac * 100).toFixed(1)}%</span>`;
+    li.innerHTML = `<i></i><b>${esc(typeName(t))}</b><em>${esc(valueWithUnit(t.value))}</em><span>${(frac * 100).toFixed(1)}%</span>`;
     legend.appendChild(li);
 
     const show = () => {
       box.classList.add("dim");
       c.classList.add("hot"); li.classList.add("hot");
-      numEl.textContent = t.value;
-      labelEl.textContent = `${t.name} · ${(frac * 100).toFixed(1)}%`;
+      numEl.textContent = fmt(t.value);
+      labelEl.textContent = `${typeName(t)} · ${(frac * 100).toFixed(1)}%`;
     };
     const hide = () => {
       box.classList.remove("dim");
       c.classList.remove("hot"); li.classList.remove("hot");
-      numEl.textContent = total;
-      labelEl.textContent = "총 운영행사";
+      numEl.textContent = fmt(total);
+      labelEl.textContent = L().donutTotal;
     };
     c.addEventListener("mouseenter", show); c.addEventListener("mouseleave", hide);
     li.addEventListener("mouseenter", show); li.addEventListener("mouseleave", hide);
@@ -1193,17 +1551,33 @@ function buildDonut() {
   io.observe(box);
 }
 
+/* legend · 중앙 라벨을 현재 언어로 갱신 (도넛 SVG는 유지) */
+function updateDonutTexts() {
+  const items = $$("#legend li");
+  DATA.types.forEach((t, i) => {
+    const li = items[i]; if (!li) return;
+    const b = $("b", li), em = $("em", li);
+    if (b) b.textContent = typeName(t);
+    if (em) em.textContent = valueWithUnit(t.value);
+  });
+  const box = $("#donutBox"), numEl = $("#donutNum"), labelEl = $("#donutLabel");
+  if (box && !box.classList.contains("dim")) {
+    numEl.textContent = fmt(DATA.types.reduce((a, t) => a + t.value, 0));
+    labelEl.textContent = L().donutTotal;
+  }
+}
+
 function buildTable() {
   const table = $("#statsTable");
   const totalOf = (arr) => arr.reduce((a, b) => a + b, 0);
   const colTotals = DATA.years.map((_, i) => DATA.types.reduce((a, t) => a + t.byYear[i], 0));
   const grand = totalOf(colTotals);
 
-  let html = `<thead><tr><th scope="col">유형</th>${DATA.years.map(y => `<th scope="col">${y.year}</th>`).join("")}<th scope="col" class="total">합계</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th scope="col">${esc(L().thType)}</th>${DATA.years.map(y => `<th scope="col">${y.year}</th>`).join("")}<th scope="col" class="total">${esc(L().thTotal)}</th></tr></thead><tbody>`;
   DATA.types.forEach(t => {
-    html += `<tr style="--c:${t.colorHex}"><td><span class="type-dot"></span><b>${t.name}</b></td>${t.byYear.map(v => `<td>${v}</td>`).join("")}<td class="total">${t.value}</td></tr>`;
+    html += `<tr style="--c:${t.colorHex}"><td><span class="type-dot"></span><b>${esc(typeName(t))}</b></td>${t.byYear.map(v => `<td>${v}</td>`).join("")}<td class="total">${t.value}</td></tr>`;
   });
-  html += `</tbody><tfoot><tr><td>연도별 합계</td>${colTotals.map(v => `<td>${v}</td>`).join("")}<td>${grand}</td></tr></tfoot>`;
+  html += `</tbody><tfoot><tr><td>${esc(L().tfootTotal)}</td>${colTotals.map(v => `<td>${v}</td>`).join("")}<td>${grand}</td></tr></tfoot>`;
   table.innerHTML = html;
 }
 
@@ -1224,7 +1598,7 @@ function runCountUp() {
 }
 
 (function stats() {
-  buildKPIs(); buildBars(); buildDonut(); buildTable();
+  buildKPIs(false); buildBars(); buildDonut(); buildTable();
   observeReveals();
 
   const sec = $("#stats");
@@ -1233,6 +1607,7 @@ function runCountUp() {
     es.forEach(e => {
       if (!e.isIntersecting || done) return;
       done = true;
+      statsShown = true;
       runCountUp();
       $("#barChart").classList.add("in");
       io.disconnect();
@@ -1248,20 +1623,20 @@ let activeCase = 0;
 let lbIndex = 0, lbTrigger = null;
 
 function renderTabs() {
-  const tabs = $("#caseTabs"), pill = $("#tabPill");
+  const tabs = $("#caseTabs");
+  $$(".tab", tabs).forEach(t => t.remove());
   DATA.cases.forEach((c, i) => {
     const b = document.createElement("button");
-    b.className = "tab" + (i === 0 ? " active" : "");
+    b.className = "tab" + (i === activeCase ? " active" : "");
     b.type = "button";
     b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.setAttribute("aria-selected", i === activeCase ? "true" : "false");
     b.dataset.i = i;
-    b.innerHTML = `<i>${String(i + 1).padStart(2, "0")}</i>${c.kr}`;
+    b.innerHTML = `<i>${String(i + 1).padStart(2, "0")}</i>${esc(LANG === "en" ? c.tabEn : c.kr)}`;
     b.addEventListener("click", () => selectCase(i));
     tabs.appendChild(b);
   });
-  requestAnimationFrame(() => movePill(0, false));
-  window.addEventListener("resize", () => movePill(activeCase, false));
+  requestAnimationFrame(() => movePill(activeCase, false));
 }
 function movePill(i, animate = true) {
   const tabs = $("#caseTabs"), pill = $("#tabPill"), btn = $$(".tab", tabs)[i];
@@ -1277,25 +1652,29 @@ function movePill(i, animate = true) {
   }
 }
 function casePanelHTML(c, idx) {
+  const en = LANG === "en";
   const n = String(idx + 1).padStart(2, "0"), total = String(DATA.cases.length).padStart(2, "0");
-  const scope = c.scope.map(s => `<li>${s}</li>`).join("");
+  const title = esc(en ? c.en : c.kr);
+  const scope = (en ? c.scopeEn : c.scope).map(s => `<li>${esc(s)}</li>`).join("");
   const photos = c.photos.map((f, i) =>
-    `<button class="photo" type="button" data-i="${i}" aria-label="${c.kr} 현장 사진 ${i + 1} 크게 보기">
-       <img src="assets/${f}" alt="${c.kr} 현장 사진 ${i + 1}" loading="lazy" decoding="async">
+    `<button class="photo" type="button" data-i="${i}" aria-label="${esc(en ? `${c.en} event photo ${i + 1} — view larger` : `${c.kr} 현장 사진 ${i + 1} 크게 보기`)}">
+       <img src="assets/${f}" alt="${esc(en ? `${c.en} event photo ${i + 1}` : `${c.kr} 현장 사진 ${i + 1}`)}" loading="lazy" decoding="async">
        <span class="photo-zoom" aria-hidden="true">＋</span>
      </button>`).join("");
+  const overview = esc(en ? c.overviewEn : c.overview);
+  const venue = en ? c.venueEn : c.venue;
   return `
     <div class="case-meta">
       <span class="case-num">CASE ${n} / ${total}</span>
-      <h3 class="case-kr">${c.kr}</h3>
-      <p class="case-en">${c.en}</p>
+      <h3 class="case-kr">${title}</h3>
+      ${en ? "" : `<p class="case-en">${esc(c.en)}</p>`}
       <dl class="case-dl">
-        <div><dt>Project Overview</dt><dd>${c.overview}</dd></div>
+        <div><dt>Project Overview</dt><dd>${overview}</dd></div>
         <div><dt>Our Scope</dt><dd><ul class="scope">${scope}</ul></dd></div>
-        ${c.venue ? `<div class="case-venue">${ICONS.pin2}<span>${c.venue}</span></div>` : ""}
+        ${venue ? `<div class="case-venue">${ICONS.pin2}<span>${esc(venue)}</span></div>` : ""}
       </dl>
     </div>
-    <div class="case-gallery" role="group" aria-label="${c.kr} 현장 사진">${photos}</div>`;
+    <div class="case-gallery" role="group" aria-label="${esc(en ? `${c.en} event photos` : `${c.kr} 현장 사진`)}">${photos}</div>`;
 }
 function renderCasePanel(idx) {
   const panel = $("#casePanel"), c = DATA.cases[idx];
@@ -1330,10 +1709,10 @@ function openLightbox(caseIdx, photoIdx, trigger) {
 }
 function updateLightbox() {
   const c = DATA.cases[activeCase], f = c.photos[lbIndex];
-  const img = $("#lbImg");
+  const img = $("#lbImg"), en = LANG === "en";
   img.src = "assets/" + f;
-  img.alt = `${c.kr} 현장 사진 ${lbIndex + 1}`;
-  $("#lbCap").textContent = `${c.kr} · ${c.en} — ${lbIndex + 1} / ${c.photos.length}`;
+  img.alt = en ? `${c.en} event photo ${lbIndex + 1}` : `${c.kr} 현장 사진 ${lbIndex + 1}`;
+  $("#lbCap").textContent = en ? `${c.en} — ${lbIndex + 1} / ${c.photos.length}` : `${c.kr} · ${c.en} — ${lbIndex + 1} / ${c.photos.length}`;
   $("#lbCount").textContent = `${lbIndex + 1} / ${c.photos.length}`;
 }
 function stepLightbox(d) {
@@ -1375,39 +1754,50 @@ function closeLightbox() {
 (function casesInit() {
   renderTabs();
   renderCasePanel(0);
+  window.addEventListener("resize", () => movePill(activeCase, false));
   observeReveals();
 })();
 
 /* =========================================================
    8) 핵심역량 — 3D 플립 카드
    ========================================================= */
+function flipAria(d, on) {
+  if (LANG === "en") return on ? `${d.no} ${d.en} — press to return to the front` : `${d.no} ${d.en} — press to see details`;
+  return on ? `${d.no} ${d.en} — 눌러서 앞면으로 돌리기` : `${d.no} ${d.en} — 눌러서 세부 실행 항목 보기`;
+}
 function flipCardHTML(d) {
+  const en = LANG === "en";
+  const line = en ? d.lineEn : d.line;
+  const items = en ? d.itemsEn : d.items;
+  const summary = en ? d.summaryEn : d.summary;
   return `
-    <button class="flip-btn" type="button" aria-pressed="false" aria-label="${d.no} ${d.en} — 눌러서 세부 실행 항목 보기">
+    <button class="flip-btn" type="button" aria-pressed="false" aria-label="${esc(flipAria(d, false))}">
       <div class="face face-front">
         <div class="face-top">
           <span class="face-num" aria-hidden="true">${d.no}</span>
           <span class="face-ic" aria-hidden="true">${ICONS[d.icon]}</span>
         </div>
         <span class="face-tag">${d.group}</span>
-        <h4 class="face-title">${d.en}</h4>
-        <p class="face-line">${d.line}</p>
-        <span class="face-hint">${ICONS.refresh} 눌러서 자세히</span>
+        <h4 class="face-title">${esc(d.en)}</h4>
+        <p class="face-line">${esc(line)}</p>
+        <span class="face-hint">${ICONS.refresh} ${en ? "Tap for details" : "눌러서 자세히"}</span>
       </div>
       <div class="face face-back" aria-hidden="true">
-        <div class="back-head"><b>${d.no} · ${d.group}</b><span>${d.en}</span></div>
-        <ul class="back-list">${d.items.map(t => `<li>${t}</li>`).join("")}</ul>
-        <p class="back-sum">${d.summary}</p>
+        <div class="back-head"><b>${d.no} · ${d.group}</b><span>${esc(d.en)}</span></div>
+        <ul class="back-list">${items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+        <p class="back-sum">${esc(summary)}</p>
       </div>
     </button>`;
 }
-(function why() {
+function buildWhy(instant) {
   const sys = $("#whySystem"), ppl = $("#whyPeople");
+  sys.innerHTML = ""; ppl.innerHTML = "";
   DATA.why.forEach((d, i) => {
     const el = document.createElement("div");
     el.className = "flip";
     el.dataset.color = d.color;
     el.dataset.reveal = "";
+    if (instant) el.classList.add("in");
     el.style.setProperty("--d", i % 3);
     el.innerHTML = flipCardHTML(d);
     (d.group === "SYSTEM" ? sys : ppl).appendChild(el);
@@ -1415,35 +1805,147 @@ function flipCardHTML(d) {
     btn.addEventListener("click", () => {
       const on = el.classList.toggle("is-flipped");
       btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.setAttribute("aria-label", on ? `${d.no} ${d.en} — 눌러서 앞면으로 돌리기` : `${d.no} ${d.en} — 눌러서 세부 실행 항목 보기`);
+      btn.setAttribute("aria-label", flipAria(d, on));
       $(".face-front", el).setAttribute("aria-hidden", on ? "true" : "false");
       $(".face-back", el).setAttribute("aria-hidden", on ? "false" : "true");
     });
   });
+  if (!instant) { observeReveals(sys); observeReveals(ppl); }
+}
+(function why() {
+  buildWhy(false);
   if (!CONFIG.showStaffNames) $("#org").classList.add("hide-names");
   observeReveals();
 })();
 
 /* =========================================================
-   9) 문의하기 — CONFIG 기반 칩
+   9) 문의하기 — CONFIG 기반 칩 + 원클릭 복사 + 토스트
    ========================================================= */
-(function contact() {
+let toastTimer = null;
+function showToast(msg) {
+  const el = $("#toast"), m = $("#toastMsg");
+  if (!el || !m) return;
+  m.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "-1000px"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+async function copyToClipboard(text, key) {
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
+  }
+  if (!ok) ok = fallbackCopy(text);
+  const t = L();
+  if (ok) showToast((t.toastCopied[key] || "{v}").replace("{v}", text));
+  else showToast(t.toastFail);
+}
+function renderContact() {
   const wrap = $("#contactChips");
+  wrap.innerHTML = "";
+  const en = LANG === "en", t = L();
+  const addr = en ? CONFIG.addressEn : CONFIG.address;
   const items = [
-    { key: "email",   label: "이메일", icon: "mail",  href: v => "mailto:" + v },
-    { key: "phone",   label: "연락처", icon: "phone", href: v => "tel:" + v.replace(/[^\d+]/g, "") },
-    { key: "address", label: "주소",   icon: "pin",   href: v => "https://map.naver.com/p/search/" + encodeURIComponent(v), external: true }
+    { key: "email",   label: t.chipEmail,   copyAria: t.copyEmailAria,   icon: "mail",  value: (CONFIG.email || "").trim(),   href: "mailto:" + (CONFIG.email || "").trim() },
+    { key: "phone",   label: t.chipPhone,   copyAria: t.copyPhoneAria,   icon: "phone", value: (CONFIG.phone || "").trim(),   href: "tel:" + (CONFIG.phone || "").trim().replace(/[^\d+]/g, "") },
+    { key: "address", label: t.chipAddress, copyAria: t.copyAddressAria, icon: "pin",   value: addr, href: "https://map.naver.com/p/search/" + encodeURIComponent((CONFIG.address || "").trim()), external: true }
   ];
   items.forEach(it => {
-    const v = (CONFIG[it.key] || "").trim();
-    if (!v) return;
+    if (!it.value) return;
+    const unit = document.createElement("span");
+    unit.className = "chip-unit";
     const a = document.createElement("a");
     a.className = "chip";
-    a.href = it.href(v);
+    a.href = it.href;
     if (it.external) { a.target = "_blank"; a.rel = "noopener"; }
-    a.innerHTML = `${ICONS[it.icon]}<em>${it.label}</em>${v}`;
-    wrap.appendChild(a);
+    a.innerHTML = `${ICONS[it.icon]}<em>${esc(it.label)}</em>${esc(it.value)}`;
+    const btn = document.createElement("button");
+    btn.className = "chip-copy";
+    btn.type = "button";
+    btn.dataset.copy = it.key;
+    btn.setAttribute("aria-label", it.copyAria);
+    btn.innerHTML = `${ICONS.copy}<span>${esc(t.copyLabel)}</span>`;
+    btn.addEventListener("click", () => copyToClipboard(it.value, it.key));
+    unit.appendChild(a);
+    unit.appendChild(btn);
+    wrap.appendChild(unit);
   });
+}
+(function contact() { renderContact(); })();
+
+/* =========================================================
+   10) 언어 전환 (KR / EN) — 헤더·모바일 메뉴 토글
+   ========================================================= */
+function applyStaticLang() {
+  const d = L();
+  $$("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (d[k] != null) el.textContent = d[k];
+  });
+  $$("[data-i18n-html]").forEach(el => {
+    const k = el.getAttribute("data-i18n-html");
+    if (d[k] != null) el.innerHTML = d[k];
+  });
+  $$("[data-i18n-attr]").forEach(el => {
+    el.getAttribute("data-i18n-attr").split(";").forEach(pair => {
+      const i = pair.indexOf(":");
+      if (i < 0) return;
+      const attr = pair.slice(0, i).trim(), k = pair.slice(i + 1).trim();
+      if (attr && d[k] != null) el.setAttribute(attr, d[k]);
+    });
+  });
+  $$("a[data-download-ko]").forEach(a => a.setAttribute("download", LANG === "en" ? a.dataset.downloadEn : a.dataset.downloadKo));
+}
+function updateMenuLabel() {
+  const burger = $("#burger"), mnav = $("#mnav");
+  if (!burger || !mnav) return;
+  burger.setAttribute("aria-label", mnav.classList.contains("open") ? L().menuClose : L().menuOpen);
+}
+function applyChrome() {
+  document.documentElement.lang = LANG;
+  document.title = L().docTitle;
+  const md = $('meta[name="description"]'); if (md) md.setAttribute("content", L().metaDesc);
+  const ot = $('meta[property="og:title"]'); if (ot) ot.setAttribute("content", L().docTitle);
+  const od = $('meta[property="og:description"]'); if (od) od.setAttribute("content", L().metaDesc);
+  $$(".lang-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG ? "true" : "false"));
+  applyStaticLang();
+  updateMenuLabel();
+}
+let booted = false;
+function setLang(lang) {
+  const next = lang === "en" ? "en" : "ko";
+  if (booted && next === LANG) return;
+  LANG = next;
+  saveLang(LANG);
+  applyChrome();
+  renderPartners(true);
+  buildKPIs(true);
+  buildTable();
+  updateDonutTexts();
+  renderTabs();
+  renderCasePanel(activeCase);
+  requestAnimationFrame(() => movePill(activeCase, false));
+  buildWhy(true);
+  renderContact();
+  if (!$("#lightbox").hidden) updateLightbox();
+}
+(function langInit() {
+  $$(".lang-btn").forEach(btn => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
+  applyChrome();
+  booted = true;
 })();
 
 observeReveals();
